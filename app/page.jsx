@@ -96,10 +96,11 @@ body { font-family:'Sora','Noto Sans KR',sans-serif; background:var(--ivory); co
 .logo-area { display:flex; flex-direction:column; cursor:pointer; text-decoration:none; }
 .logo-text {
   font-family:'DM Serif Display',serif; font-size:30px; color:var(--dark);
-  letter-spacing:.5px; line-height:1; display:inline-flex; align-items:baseline;
+  letter-spacing:1.5px; line-height:1; display:flex; align-items:baseline; gap:8px;
 }
-.logo-text .logo-z { color:var(--oxblood); font-size:40px; font-weight:400; margin-right:1px; position:relative; top:2px; letter-spacing:-2px; }
-.logo-sub { font-size:10px; color:var(--text-light); letter-spacing:1px; margin-top:2px; font-weight:500; }
+.logo-text .logo-z { color:var(--oxblood); font-family:'DM Serif Display',serif; font-weight:400; }
+.logo-text .logo-value { color:var(--dark); font-family:'DM Serif Display',serif; font-weight:400; font-size:22px; letter-spacing:3px; }
+.logo-sub { font-size:10px; color:var(--text-light); letter-spacing:1.2px; margin-top:4px; font-weight:500; }
 
 .nav { display:flex; gap:0; }
 .nav-btn {
@@ -125,33 +126,49 @@ body { font-family:'Sora','Noto Sans KR',sans-serif; background:var(--ivory); co
 
 /* ── Hero ── */
 .hero {
-  background:var(--dark); padding:100px 32px 110px; position:relative; overflow:hidden;
-}
-.hero::before {
-  content:''; position:absolute; inset:0;
-  background:linear-gradient(90deg,rgba(26,24,21,.92) 0%,rgba(26,24,21,.75) 45%,rgba(26,24,21,.4) 100%);
+  padding:140px 32px 110px; position:relative; overflow:hidden;
+  background:
+    radial-gradient(ellipse at 18% 25%, rgba(200,154,78,.14), transparent 50%),
+    radial-gradient(ellipse at 82% 80%, rgba(107,29,46,.28), transparent 55%),
+    linear-gradient(180deg, #1a1815 0%, #241f1b 55%, #2a2520 100%);
 }
 .hero::after {
-  content:''; position:absolute; inset:0;
-  background:linear-gradient(180deg,transparent 60%,rgba(26,24,21,.6) 100%);
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(180deg, transparent 65%, rgba(26,24,21,.55) 100%);
 }
 .hero-content { max-width:1200px; margin:0 auto; position:relative; z-index:1; }
 .hero-firm {
-  font-size:13px; color:var(--gold-light); letter-spacing:3.5px; text-transform:uppercase;
-  margin-bottom:28px; font-weight:600; display:flex; align-items:center; gap:14px;
+  font-size:12px; color:#c9b58a; letter-spacing:4px; text-transform:uppercase;
+  margin-bottom:36px; font-weight:500;
 }
-.hero-firm::before { content:''; width:44px; height:1.5px; background:var(--gold-light); }
 .hero h1 {
-  font-family:'DM Serif Display',serif; font-size:64px; font-weight:400;
-  color:#fff; line-height:1.1; letter-spacing:-1px;
+  font-family:'DM Serif Display',serif; font-size:76px; font-weight:400;
+  color:#fff; line-height:1.05; letter-spacing:-1.5px;
 }
-.hero h1 span { color:var(--gold); font-family:'DM Serif Display',serif; font-style:normal; }
-.hero-desc { font-size:15px; color:#d5d0ca; max-width:560px; margin-top:28px; line-height:1.8; word-break:keep-all; }
+.hero-desc { font-size:16px; color:#d5d0ca; max-width:600px; margin-top:32px; line-height:1.8; word-break:keep-all; }
 
-.stats-row { display:flex; gap:48px; margin-top:48px; }
+.hero-cta-row { margin-top:48px; display:flex; gap:24px; align-items:center; flex-wrap:wrap; }
+.hero-cta-primary {
+  background:var(--oxblood); color:#fff; border:none;
+  padding:15px 34px; font-size:12px; font-weight:600; letter-spacing:2px;
+  text-transform:uppercase; cursor:pointer; transition:background .2s;
+  font-family:'Sora',sans-serif;
+}
+.hero-cta-primary:hover { background:var(--oxblood-light); }
+.hero-cta-secondary {
+  background:none; border:none; color:#d5d0ca;
+  padding:15px 4px; font-size:12px; font-weight:500; letter-spacing:1.8px;
+  text-transform:uppercase; cursor:pointer; transition:color .2s;
+  font-family:'Sora',sans-serif; display:inline-flex; align-items:center; gap:10px;
+}
+.hero-cta-secondary:hover { color:#fff; }
+.hero-cta-secondary .arrow { transition:transform .2s; display:inline-block; }
+.hero-cta-secondary:hover .arrow { transform:translateX(4px); }
+
+.stats-row { display:flex; gap:56px; margin-top:64px; flex-wrap:wrap; }
 .stat-card { text-align:left; }
-.stat-num { font-family:'DM Serif Display',serif; font-size:44px; color:#fff; line-height:1; }
-.stat-label { font-size:11px; color:#c9c4be; letter-spacing:2px; text-transform:uppercase; margin-top:8px; font-weight:500; }
+.stat-num { font-family:'DM Serif Display',serif; font-size:56px; color:#fff; line-height:1; }
+.stat-label { font-size:11px; color:#c9c4be; letter-spacing:2.5px; text-transform:uppercase; margin-top:12px; font-weight:500; }
 
 /* ── Content ── */
 .content { max-width:1200px; margin:0 auto; padding:40px 32px; width:100%; }
@@ -193,11 +210,11 @@ body { font-family:'Sora','Noto Sans KR',sans-serif; background:var(--ivory); co
 /* ── Patent Grid ── */
 .patent-grid {
   display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr));
-  gap:2px; margin-bottom:40px; background:var(--border); border:1px solid var(--border);
+  gap:24px; margin-bottom:40px;
 }
 .patent-card {
   background:var(--white); overflow:hidden; transition:all .3s; cursor:pointer; position:relative;
-  padding:0; display:flex; flex-direction:column;
+  padding:0; display:flex; flex-direction:column; border:1px solid var(--border);
 }
 .patent-card:hover { border-color:var(--oxblood); box-shadow:var(--shadow-lg); transform:translateY(-3px); }
 .card-status-corner {
@@ -211,8 +228,8 @@ body { font-family:'Sora','Noto Sans KR',sans-serif; background:var(--ivory); co
   text-transform:uppercase; display:inline-flex; align-items:center;
 }
 .card-title {
-  font-family:'DM Serif Display',serif; font-size:19px; font-weight:400;
-  line-height:1.3; margin-bottom:8px; color:var(--dark);
+  font-family:'DM Serif Display',serif; font-size:21px; font-weight:400;
+  line-height:1.3; margin-bottom:10px; color:var(--dark);
 }
 .card-summary {
   font-size:13px; color:var(--text-mid); line-height:1.6; margin-bottom:14px;
@@ -433,19 +450,22 @@ body { font-family:'Sora','Noto Sans KR',sans-serif; background:var(--ivory); co
 @media (max-width:768px) {
   .header { padding:0 16px; height:60px; }
   .nav { display:none; }
-  .hero { padding:56px 16px 64px; }
-  .hero h1 { font-size:32px; }
+  .hero { padding:72px 16px 72px; }
+  .hero h1 { font-size:38px; }
+  .hero-firm { font-size:11px; letter-spacing:2.5px; margin-bottom:24px; }
+  .hero-cta-row { margin-top:32px; gap:14px; }
+  .hero-cta-primary { padding:13px 26px; }
   .content { padding:20px 16px; }
   .patent-grid { grid-template-columns:1fr; }
   .form-row { grid-template-columns:1fr; }
   .info-grid { grid-template-columns:1fr 1fr; }
   .figures-grid { grid-template-columns:1fr; }
-  .stats-row { gap:24px; flex-wrap:wrap; }
-  .stat-num { font-size:32px; }
+  .stats-row { gap:24px; flex-wrap:wrap; margin-top:40px; }
+  .stat-num { font-size:36px; }
   .filters-bar { flex-direction:column; }
   .top-bar { display:none; }
   .logo-text { font-size:22px; }
-  .logo-text .logo-z { font-size:30px; }
+  .logo-text .logo-value { font-size:16px; letter-spacing:2px; }
 }`;
 
 function TRLBar({ level }) {
@@ -1194,8 +1214,8 @@ function AppContent() {
         <header className="header">
           <div className="header-left">
             <div className="logo-area" onClick={() => setPage("browse")}>
-              <div className="logo-text"><span className="logo-z">Z</span>enithvalue</div>
-              <div className="logo-sub">제니스특허법률사무소 IP 거래 플랫폼</div>
+              <div className="logo-text"><span className="logo-z">ZENITH</span><span className="logo-value">VALUE</span></div>
+              <div className="logo-sub">제니스특허법률사무소 · 기술거래</div>
             </div>
             <nav className="nav">
               <button className={`nav-btn ${page === "browse" ? "active" : ""}`} onClick={() => setPage("browse")}>기술 찾기</button>
@@ -1217,12 +1237,23 @@ function AppContent() {
         {page === "browse" && (
           <section className="hero">
             <div className="hero-content">
-              <div className="hero-firm">제니스특허법률사무소 · Technology Transfer</div>
-              <h1>제니스가 선별한 <span>Valued IP</span>,<br/>그 가치를 보장합니다.</h1>
+              <div className="hero-firm">ZENITH VALUE · TECHNOLOGY TRANSFER · EST. 2003</div>
+              <h1>Valued IP,<br/>Verified by Zenith.</h1>
               <p className="hero-desc">
-                창업사업 및 코스닥 기술특례상장 심의위원이 직접 선별·검증한 사업화 유망 특허만을 소개합니다.
-                기술 매입·라이선스 상담 전 과정을 지원합니다.
+                제니스가 선별·검증한 사업화 유망 특허를 만나보세요.
+                창업사업 및 코스닥 기술특례상장 심의위원이 직접 검토합니다.
               </p>
+              <div className="hero-cta-row">
+                <button
+                  className="hero-cta-primary"
+                  onClick={() => document.querySelector('.filters-bar')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                >
+                  기술 둘러보기
+                </button>
+                <button className="hero-cta-secondary" onClick={() => setPage("upload")}>
+                  특허 등록 <span className="arrow">→</span>
+                </button>
+              </div>
               <div className="stats-row">
                 <div className="stat-card"><div className="stat-num">{patents.length}</div><div className="stat-label">등록 기술</div></div>
                 <div className="stat-card"><div className="stat-num">{new Set(patents.map(p => p.org).filter(Boolean)).size}</div><div className="stat-label">참여 기관</div></div>
