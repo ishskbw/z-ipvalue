@@ -48,7 +48,8 @@ const statusColors = {
 
 // ─── Styles (matching ipzenith.com design) ─────────
 const css = `
-@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Sora:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap');
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap');
 
 :root {
   --oxblood: #6B1D2E;
@@ -69,10 +70,13 @@ const css = `
   --shadow-sm: 0 1px 3px rgba(26,24,21,0.04);
   --shadow-md: 0 4px 20px rgba(26,24,21,0.06);
   --shadow-lg: 0 12px 40px rgba(107,29,46,0.08);
+  --font-head: 'Pretendard Variable','Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+  --font-body: 'Pretendard Variable','Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+  --font-display: 'DM Serif Display',serif;
 }
 
 * { margin:0; padding:0; box-sizing:border-box; }
-body { font-family:'Sora','Noto Sans KR',sans-serif; background:var(--ivory); color:var(--text); }
+body { font-family:var(--font-body); background:#fff; color:var(--text); font-weight:400; -webkit-font-smoothing:antialiased; }
 
 .platform { min-height:100vh; display:flex; flex-direction:column; }
 
@@ -90,14 +94,14 @@ body { font-family:'Sora','Noto Sans KR',sans-serif; background:var(--ivory); co
 .lang-btn {
   padding:3px 9px; font-size:10px; font-weight:500; letter-spacing:.5px;
   color:var(--text-lighter); border:1px solid transparent; cursor:pointer; transition:all .2s;
-  font-family:'Sora','Noto Sans KR',sans-serif;
+  font-family:var(--font-head);
 }
 .lang-btn:hover { color:#fff; }
 .lang-btn.active { background:var(--oxblood); color:#fff; border-color:var(--oxblood); }
 .top-login-btn {
   margin-left:8px; padding:4px 12px; font-size:10px; font-weight:500; letter-spacing:.5px;
   border:1px solid rgba(255,255,255,.25); color:var(--text-lighter);
-  transition:all .2s; font-family:'Sora','Noto Sans KR',sans-serif;
+  transition:all .2s; font-family:var(--font-head);
 }
 .top-login-btn:hover { border-color:#fff; color:#fff; }
 
@@ -110,18 +114,17 @@ body { font-family:'Sora','Noto Sans KR',sans-serif; background:var(--ivory); co
 .header-left { display:flex; align-items:center; gap:40px; }
 .logo-area { display:flex; flex-direction:column; cursor:pointer; text-decoration:none; }
 .logo-text {
-  font-family:'DM Serif Display',serif; font-size:30px; color:var(--dark);
-  letter-spacing:1.5px; line-height:1; display:flex; align-items:baseline; gap:8px;
+  font-family:var(--font-head); font-size:22px; color:var(--dark);
+  letter-spacing:.5px; line-height:1; display:flex; align-items:baseline; gap:6px; font-weight:700;
 }
-.logo-text .logo-z { color:var(--oxblood); font-family:'DM Serif Display',serif; font-weight:400; }
-.logo-text .logo-value { color:var(--dark); font-family:'DM Serif Display',serif; font-weight:400; font-size:22px; letter-spacing:3px; }
-.logo-sub { font-size:10px; color:var(--text-light); letter-spacing:1.2px; margin-top:4px; font-weight:500; }
+.logo-text .logo-z { color:var(--oxblood); font-weight:700; }
+.logo-text .logo-value { color:var(--dark); font-weight:500; font-size:15px; letter-spacing:2.5px; }
 
 .nav { display:flex; gap:0; }
 .nav-btn {
   background:none; border:none; color:var(--text-mid); font-size:13px; font-weight:500;
   padding:10px 18px; cursor:pointer; transition:all .2s; position:relative;
-  font-family:'Sora','Noto Sans KR',sans-serif; text-transform:uppercase; letter-spacing:1px;
+  font-family:var(--font-head); text-transform:uppercase; letter-spacing:1px;
 }
 .nav-btn:hover { color:var(--oxblood); }
 .nav-btn.active { color:var(--oxblood); }
@@ -134,16 +137,17 @@ body { font-family:'Sora','Noto Sans KR',sans-serif; background:var(--ivory); co
 .upload-btn {
   background:var(--oxblood); color:#fff; border:none; padding:10px 22px;
   font-size:11px; font-weight:600; letter-spacing:2px; text-transform:uppercase;
-  cursor:pointer; transition:all .2s; font-family:'Sora',sans-serif;
+  cursor:pointer; transition:all .2s; font-family:var(--font-head);
   display:flex; align-items:center; gap:8px;
 }
 .upload-btn:hover { background:var(--dark); }
 
 /* ── Hero ── */
 .hero {
-  padding:140px 32px 130px; position:relative; overflow:hidden;
+  padding:0 32px 100px; position:relative; overflow:hidden;
   background:#1a1815;
-  min-height:820px;
+  min-height:92vh; min-height:820px;
+  display:flex; flex-direction:column; justify-content:flex-end;
 }
 .hero::after {
   content:''; position:absolute; inset:0; pointer-events:none; z-index:2;
@@ -171,14 +175,15 @@ body { font-family:'Sora','Noto Sans KR',sans-serif; background:var(--ivory); co
 .hero-bg-3 {
   background-image:url('https://images.unsplash.com/photo-1779736572729-8c42111da7c2?w=2000&q=80&fm=jpg&auto=format&fit=crop');
 }
-.hero-content { max-width:1200px; margin:0 auto; position:relative; z-index:3; }
+.hero-content { max-width:1200px; width:100%; margin:0 auto; position:relative; z-index:3; }
 .hero-firm {
-  font-size:12px; color:#c9b58a; letter-spacing:4px; text-transform:uppercase;
-  margin-bottom:36px; font-weight:500;
+  font-size:13px; color:#d5c9b5; letter-spacing:3px; text-transform:uppercase;
+  margin-bottom:28px; font-weight:500; display:flex; align-items:center; gap:14px;
 }
+.hero-firm-sep { color:rgba(213,201,181,.5); font-weight:300; }
 .hero h1 {
-  font-family:'DM Serif Display',serif; font-size:76px; font-weight:400;
-  color:#fff; line-height:1.05; letter-spacing:-1.5px;
+  font-family:var(--font-head); font-size:72px; font-weight:700;
+  color:#fff; line-height:1.1; letter-spacing:-2px;
   animation:heroFadeIn .9s ease;
 }
 .hero-desc {
@@ -211,27 +216,28 @@ body { font-family:'Sora','Noto Sans KR',sans-serif; background:var(--ivory); co
 }
 .hero-pause:hover { background:rgba(255,255,255,.14); color:#fff; border-color:rgba(255,255,255,.4); }
 
-.hero-cta-row { margin-top:48px; display:flex; gap:24px; align-items:center; flex-wrap:wrap; }
+.hero-cta-row { margin-top:44px; display:flex; gap:28px; align-items:center; flex-wrap:wrap; }
 .hero-cta-primary {
   background:var(--oxblood); color:#fff; border:none;
-  padding:15px 34px; font-size:12px; font-weight:600; letter-spacing:2px;
-  text-transform:uppercase; cursor:pointer; transition:background .2s;
-  font-family:'Sora',sans-serif;
+  padding:16px 36px; font-size:13px; font-weight:600; letter-spacing:1.5px;
+  cursor:pointer; transition:background .2s;
+  font-family:var(--font-head);
 }
 .hero-cta-primary:hover { background:var(--oxblood-light); }
-.hero-cta-secondary {
+.hero-link {
   background:none; border:none; color:#d5d0ca;
-  padding:15px 4px; font-size:12px; font-weight:500; letter-spacing:1.8px;
-  text-transform:uppercase; cursor:pointer; transition:color .2s;
-  font-family:'Sora',sans-serif; display:inline-flex; align-items:center; gap:10px;
+  padding:14px 0; font-size:13px; font-weight:500; letter-spacing:.5px;
+  cursor:pointer; transition:color .2s;
+  font-family:var(--font-head); display:inline-flex; align-items:center; gap:10px;
+  border-bottom:1px solid rgba(213,208,202,.35);
 }
-.hero-cta-secondary:hover { color:#fff; }
-.hero-cta-secondary .arrow { transition:transform .2s; display:inline-block; }
-.hero-cta-secondary:hover .arrow { transform:translateX(4px); }
+.hero-link:hover { color:#fff; border-bottom-color:#fff; }
+.hero-link .arrow { transition:transform .2s; display:inline-block; }
+.hero-link:hover .arrow { transform:translateX(4px); }
 
 .stats-row { display:flex; gap:56px; margin-top:64px; flex-wrap:wrap; }
 .stat-card { text-align:left; }
-.stat-num { font-family:'DM Serif Display',serif; font-size:56px; color:#fff; line-height:1; }
+.stat-num { font-family:var(--font-display); font-size:56px; color:#fff; line-height:1; }
 .stat-label { font-size:11px; color:#c9c4be; letter-spacing:2.5px; text-transform:uppercase; margin-top:12px; font-weight:500; }
 
 /* ── Content ── */
@@ -244,7 +250,7 @@ body { font-family:'Sora','Noto Sans KR',sans-serif; background:var(--ivory); co
 }
 .role-tab {
   padding:10px 24px; border:none; font-size:12px; font-weight:500;
-  cursor:pointer; transition:all .2s; font-family:'Sora','Noto Sans KR',sans-serif;
+  cursor:pointer; transition:all .2s; font-family:var(--font-head);
   background:none; color:var(--text-mid); letter-spacing:.5px;
 }
 .role-tab.active { background:var(--oxblood); color:#fff; }
@@ -256,7 +262,7 @@ body { font-family:'Sora','Noto Sans KR',sans-serif; background:var(--ivory); co
 .search-box input {
   width:100%; padding:11px 16px 11px 42px; border:1px solid var(--border);
   background:var(--white); font-size:14px; outline:none;
-  font-family:'Sora','Noto Sans KR',sans-serif; transition:border-color .2s;
+  font-family:var(--font-head); transition:border-color .2s;
 }
 .search-box input:focus { border-color:var(--oxblood); }
 .search-box svg { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--text-light); }
@@ -265,7 +271,7 @@ body { font-family:'Sora','Noto Sans KR',sans-serif; background:var(--ivory); co
 .filter-chip {
   padding:6px 14px; border:1px solid var(--border); font-size:11px;
   cursor:pointer; transition:all .2s; background:var(--white); color:var(--text-mid);
-  font-family:'Sora','Noto Sans KR',sans-serif; font-weight:500; letter-spacing:.5px;
+  font-family:var(--font-head); font-weight:500; letter-spacing:.5px;
   text-transform:uppercase;
 }
 .filter-chip:hover { border-color:var(--oxblood); color:var(--oxblood); }
@@ -293,7 +299,7 @@ body { font-family:'Sora','Noto Sans KR',sans-serif; background:var(--ivory); co
 }
 .card-title a { color:inherit; text-decoration:none; }
 .card-title {
-  font-family:'DM Serif Display',serif; font-size:21px; font-weight:400;
+  font-family:var(--font-head); font-size:21px; font-weight:400;
   line-height:1.3; margin-bottom:10px; color:var(--dark);
 }
 .card-summary {
@@ -315,7 +321,7 @@ body { font-family:'Sora','Noto Sans KR',sans-serif; background:var(--ivory); co
   position:absolute; bottom:14px; right:24px; display:none;
   background:var(--oxblood); color:#fff; border:none; padding:6px 14px;
   font-size:11px; font-weight:600; cursor:pointer; letter-spacing:1px;
-  font-family:'Sora',sans-serif; text-transform:uppercase;
+  font-family:var(--font-head); text-transform:uppercase;
 }
 .patent-card:hover .card-action-btn { display:block; }
 
@@ -397,14 +403,14 @@ body { font-family:'Sora','Noto Sans KR',sans-serif; background:var(--ivory); co
 
 /* ── Inquiry Form ── */
 .inquiry-form { background:var(--ivory); padding:24px; margin-top:18px; border:1px solid var(--border); }
-.inquiry-form h3 { font-family:'DM Serif Display',serif; font-size:18px; font-weight:400; margin-bottom:4px; color:var(--dark); }
+.inquiry-form h3 { font-family:var(--font-head); font-size:18px; font-weight:400; margin-bottom:4px; color:var(--dark); }
 .inquiry-form .form-sub { font-size:12px; color:var(--text-light); margin-bottom:16px; }
 .form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px; }
 .form-field { display:flex; flex-direction:column; gap:4px; }
 .form-field label { font-size:11px; font-weight:600; color:var(--text-mid); text-transform:uppercase; letter-spacing:.5px; }
 .form-field input, .form-field select, .form-field textarea {
   padding:10px 14px; border:1px solid var(--border); font-size:13px;
-  font-family:'Sora','Noto Sans KR',sans-serif; outline:none; background:var(--white);
+  font-family:var(--font-head); outline:none; background:var(--white);
   transition:border-color .2s;
 }
 .form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color:var(--oxblood); }
@@ -412,27 +418,27 @@ body { font-family:'Sora','Noto Sans KR',sans-serif; background:var(--ivory); co
 .form-submit {
   width:100%; padding:12px; background:var(--oxblood); color:#fff; border:none;
   font-size:12px; font-weight:600; letter-spacing:2px; text-transform:uppercase;
-  cursor:pointer; margin-top:10px; font-family:'Sora',sans-serif; transition:all .2s;
+  cursor:pointer; margin-top:10px; font-family:var(--font-head); transition:all .2s;
 }
 .form-submit:hover { background:var(--dark); }
 
 /* ── Upload Page ── */
 .upload-page { max-width:800px; margin:0 auto; }
-.upload-page h2 { font-family:'DM Serif Display',serif; font-size:32px; font-weight:400; margin-bottom:6px; color:var(--dark); }
+.upload-page h2 { font-family:var(--font-head); font-size:32px; font-weight:400; margin-bottom:6px; color:var(--dark); }
 .upload-page .page-desc { color:var(--text-mid); font-size:14px; margin-bottom:28px; }
 .smk-result { margin-top:28px; }
 .smk-card { background:var(--white); border:1px solid var(--border); overflow:hidden; }
 .smk-header {
   background:var(--dark); padding:18px 24px; display:flex; justify-content:space-between; align-items:center;
 }
-.smk-header h3 { color:#fff; font-family:'DM Serif Display',serif; font-size:16px; font-weight:400; }
+.smk-header h3 { color:#fff; font-family:var(--font-head); font-size:16px; font-weight:400; }
 .smk-header span { color:var(--gold-light); font-size:11px; letter-spacing:1px; }
 .smk-tabs { display:flex; border-bottom:1px solid var(--border); }
 .smk-tab {
   padding:12px 20px; font-size:12px; font-weight:600; cursor:pointer;
   border-bottom:3px solid transparent; color:var(--text-mid); background:none;
   border-top:none; border-left:none; border-right:none;
-  font-family:'Sora','Noto Sans KR',sans-serif; letter-spacing:.5px; text-transform:uppercase;
+  font-family:var(--font-head); letter-spacing:.5px; text-transform:uppercase;
 }
 .smk-tab.active { color:var(--oxblood); border-bottom-color:var(--oxblood); }
 .smk-body { padding:24px; }
@@ -450,7 +456,7 @@ body { font-family:'Sora','Noto Sans KR',sans-serif; background:var(--ivory); co
 .smk-register-btn {
   margin-top:20px; width:100%; padding:14px; background:var(--oxblood);
   color:#fff; border:none; font-size:12px; font-weight:600; letter-spacing:2px;
-  text-transform:uppercase; cursor:pointer; font-family:'Sora',sans-serif; transition:all .2s;
+  text-transform:uppercase; cursor:pointer; font-family:var(--font-head); transition:all .2s;
 }
 .smk-register-btn:hover { background:var(--dark); }
 
@@ -465,7 +471,7 @@ body { font-family:'Sora','Noto Sans KR',sans-serif; background:var(--ivory); co
 @keyframes spin { to{transform:rotate(360deg)} }
 
 /* ── Process Page ── */
-.process-page h2 { font-family:'DM Serif Display',serif; font-size:32px; font-weight:400; margin-bottom:6px; color:var(--dark); }
+.process-page h2 { font-family:var(--font-head); font-size:32px; font-weight:400; margin-bottom:6px; color:var(--dark); }
 .process-page .page-desc { color:var(--text-mid); font-size:14px; margin-bottom:36px; }
 
 .process-timeline { position:relative; }
@@ -473,14 +479,14 @@ body { font-family:'Sora','Noto Sans KR',sans-serif; background:var(--ivory); co
 .process-step { display:flex; gap:24px; margin-bottom:2px; position:relative; }
 .step-num {
   width:56px; height:56px; display:flex; align-items:center; justify-content:center;
-  font-family:'DM Serif Display',serif; font-size:22px; font-weight:400; color:#fff; flex-shrink:0; z-index:1;
+  font-family:var(--font-display); font-size:22px; font-weight:400; color:#fff; flex-shrink:0; z-index:1;
 }
 .step-content {
   flex:1; background:var(--white); padding:24px 28px;
   border:1px solid var(--border); transition:all .3s;
 }
 .step-content:hover { border-color:var(--oxblood); box-shadow:var(--shadow-lg); }
-.step-content h3 { font-family:'DM Serif Display',serif; font-size:20px; font-weight:400; margin-bottom:6px; color:var(--dark); }
+.step-content h3 { font-family:var(--font-head); font-size:20px; font-weight:400; margin-bottom:6px; color:var(--dark); }
 .step-content p { font-size:13px; color:var(--text-mid); line-height:1.65; margin-bottom:10px; }
 .step-roles { display:flex; gap:6px; flex-wrap:wrap; }
 .role-badge { padding:3px 10px; font-size:10px; font-weight:600; letter-spacing:.5px; text-transform:uppercase; }
@@ -494,12 +500,12 @@ body { font-family:'Sora','Noto Sans KR',sans-serif; background:var(--ivory); co
   margin-bottom:64px;
 }
 .sec-hero .eyebrow {
-  font-family:'Sora',sans-serif; font-size:11px; letter-spacing:3px;
+  font-family:var(--font-head); font-size:11px; letter-spacing:3px;
   text-transform:uppercase; color:#8a6d2b; margin-bottom:20px;
 }
 .sec-hero h2 {
-  font-family:'DM Serif Display',serif; font-size:52px; font-weight:400;
-  line-height:1.12; color:var(--dark); margin-bottom:24px; letter-spacing:-.5px;
+  font-family:var(--font-head); font-size:60px; font-weight:700;
+  line-height:1.14; color:var(--dark); margin-bottom:24px; letter-spacing:-1.5px;
 }
 .sec-hero .sec-sub {
   font-size:16px; color:var(--text-mid); line-height:1.7; max-width:680px;
@@ -508,8 +514,8 @@ body { font-family:'Sora','Noto Sans KR',sans-serif; background:var(--ivory); co
 /* ── Internal page: section block ── */
 .sec { margin:80px 0; }
 .sec > .sec-title {
-  font-family:'DM Serif Display',serif; font-size:28px; font-weight:400;
-  color:var(--dark); margin-bottom:10px; letter-spacing:-.3px;
+  font-family:var(--font-head); font-size:32px; font-weight:700;
+  color:var(--dark); margin-bottom:12px; letter-spacing:-.8px;
 }
 .sec > .sec-desc {
   font-size:13px; color:var(--text-mid); margin-bottom:32px; line-height:1.7;
@@ -539,11 +545,11 @@ body { font-family:'Sora','Noto Sans KR',sans-serif; background:var(--ivory); co
 }
 .value-card:hover { border-color:var(--oxblood); box-shadow:var(--shadow-lg); }
 .value-card .vc-num {
-  font-family:'DM Serif Display',serif; font-size:40px; color:var(--oxblood);
+  font-family:var(--font-display); font-size:40px; color:var(--oxblood);
   line-height:1; margin-bottom:16px;
 }
 .value-card h4 {
-  font-family:'DM Serif Display',serif; font-size:20px; font-weight:400;
+  font-family:var(--font-head); font-size:20px; font-weight:400;
   color:var(--dark); margin-bottom:12px;
 }
 .value-card p { font-size:13.5px; color:var(--text-mid); line-height:1.7; }
@@ -580,7 +586,7 @@ body { font-family:'Sora','Noto Sans KR',sans-serif; background:var(--ivory); co
   border-left:3px solid var(--oxblood);
 }
 .principle h4 {
-  font-family:'DM Serif Display',serif; font-size:18px; font-weight:400;
+  font-family:var(--font-head); font-size:18px; font-weight:400;
   color:var(--dark); margin-bottom:10px;
 }
 .principle p { font-size:13px; color:var(--text-mid); line-height:1.7; }
@@ -596,13 +602,13 @@ body { font-family:'Sora','Noto Sans KR',sans-serif; background:var(--ivory); co
 }
 .stat-cell:last-child { border-right:none; }
 .stat-cell .sv {
-  font-family:'DM Serif Display',serif; font-size:48px; line-height:1;
+  font-family:var(--font-display); font-size:48px; line-height:1;
   color:#fff; margin-bottom:10px; font-weight:400;
 }
 .stat-cell .sv.pending { color:var(--gold-light); }
 .stat-cell .sl {
   font-size:10.5px; letter-spacing:2px; text-transform:uppercase;
-  color:var(--text-lighter); font-family:'Sora',sans-serif;
+  color:var(--text-lighter); font-family:var(--font-head);
 }
 
 /* ── Firm card (운영 사무소) ── */
@@ -615,7 +621,7 @@ body { font-family:'Sora','Noto Sans KR',sans-serif; background:var(--ivory); co
   color:var(--gold-light); margin-bottom:16px;
 }
 .firm-card .fc-name {
-  font-family:'DM Serif Display',serif; font-size:32px; font-weight:400;
+  font-family:var(--font-head); font-size:32px; font-weight:400;
   margin-bottom:12px;
 }
 .firm-card .fc-sub {
@@ -641,14 +647,14 @@ body { font-family:'Sora','Noto Sans KR',sans-serif; background:var(--ivory); co
   padding:48px 40px; text-align:center;
 }
 .cta-band h3 {
-  font-family:'DM Serif Display',serif; font-size:28px; font-weight:400;
+  font-family:var(--font-head); font-size:28px; font-weight:400;
   color:var(--dark); margin-bottom:12px;
 }
 .cta-band p { font-size:14px; color:var(--text-mid); margin-bottom:28px; }
 .cta-band-row { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
 .cta-band-btn {
   padding:14px 32px; font-size:12px; font-weight:600; letter-spacing:2px;
-  text-transform:uppercase; cursor:pointer; font-family:'Sora',sans-serif;
+  text-transform:uppercase; cursor:pointer; font-family:var(--font-head);
   transition:all .2s;
 }
 .cta-band-btn.primary {
@@ -686,7 +692,7 @@ body { font-family:'Sora','Noto Sans KR',sans-serif; background:var(--ivory); co
   color:var(--oxblood); margin-bottom:12px; font-weight:600;
 }
 .deal-card h4 {
-  font-family:'DM Serif Display',serif; font-size:22px; font-weight:400;
+  font-family:var(--font-head); font-size:22px; font-weight:400;
   color:var(--dark); margin-bottom:16px;
 }
 .deal-card .dc-body { font-size:13px; color:var(--text-mid); line-height:1.7; flex:1; }
@@ -731,7 +737,7 @@ body { font-family:'Sora','Noto Sans KR',sans-serif; background:var(--ivory); co
   color:var(--oxblood); margin-bottom:10px; font-weight:600;
 }
 .case-card h4 {
-  font-family:'DM Serif Display',serif; font-size:18px; font-weight:400;
+  font-family:var(--font-head); font-size:18px; font-weight:400;
   color:var(--dark); margin-bottom:12px; line-height:1.35;
 }
 .case-card p { font-size:12.5px; color:var(--text-mid); line-height:1.7; flex:1; }
@@ -753,7 +759,7 @@ body { font-family:'Sora','Noto Sans KR',sans-serif; background:var(--ivory); co
 }
 .cat-card .cc-icon { font-size:28px; margin-bottom:14px; }
 .cat-card h4 {
-  font-family:'DM Serif Display',serif; font-size:17px; font-weight:400;
+  font-family:var(--font-head); font-size:17px; font-weight:400;
   color:var(--dark); margin-bottom:8px;
 }
 .cat-card p { font-size:12px; color:var(--text-mid); line-height:1.6; }
@@ -797,7 +803,7 @@ body { font-family:'Sora','Noto Sans KR',sans-serif; background:var(--ivory); co
 .app-form .ff-submit {
   margin-top:24px; width:100%; padding:16px; background:var(--oxblood);
   color:#fff; border:none; font-size:13px; font-weight:600; letter-spacing:2px;
-  text-transform:uppercase; cursor:pointer; font-family:'Sora',sans-serif;
+  text-transform:uppercase; cursor:pointer; font-family:var(--font-head);
   transition:background .2s;
 }
 .app-form .ff-submit:hover { background:#52172a; }
@@ -809,11 +815,11 @@ body { font-family:'Sora','Noto Sans KR',sans-serif; background:var(--ivory); co
   position:relative;
 }
 .flow-step .fs-num {
-  font-family:'DM Serif Display',serif; font-size:32px; color:var(--oxblood);
+  font-family:var(--font-display); font-size:32px; color:var(--oxblood);
   line-height:1; margin-bottom:12px;
 }
 .flow-step h4 {
-  font-family:'DM Serif Display',serif; font-size:17px; font-weight:400;
+  font-family:var(--font-head); font-size:17px; font-weight:400;
   color:var(--dark); margin-bottom:8px;
 }
 .flow-step p { font-size:12.5px; color:var(--text-mid); line-height:1.65; }
@@ -829,7 +835,7 @@ body { font-family:'Sora','Noto Sans KR',sans-serif; background:var(--ivory); co
 }
 .footer-content { max-width:1200px; margin:0 auto; display:flex; justify-content:space-between;
   align-items:center; flex-wrap:wrap; gap:16px; }
-.footer-name { font-family:'DM Serif Display',serif; color:#fff; font-size:18px; margin-bottom:6px; font-weight:400; }
+.footer-name { font-family:var(--font-head); color:#fff; font-size:18px; margin-bottom:6px; font-weight:400; }
 .footer-info { color:var(--text-lighter); font-size:12px; line-height:1.8; }
 .footer-info a { color:var(--gold-light); text-decoration:none; }
 .footer-right { color:var(--text-lighter); font-size:11px; letter-spacing:1px; }
@@ -845,6 +851,20 @@ body { font-family:'Sora','Noto Sans KR',sans-serif; background:var(--ivory); co
   font-size:13px; font-weight:500; box-shadow:0 8px 32px rgba(26,24,21,.3); z-index:300;
   animation:slideUp .3s; letter-spacing:.3px;
 }
+
+/* ── Heading weights (ipzenith-style Pretendard 600-700) ── */
+.firm-card .fc-name, .upload-page h2, .process-page h2 { font-weight:700; letter-spacing:-.8px; }
+.cta-band h3 { font-weight:700; letter-spacing:-.5px; }
+.step-content h3, .value-card h4, .principle h4, .deal-card h4, .case-card h4,
+.cat-card h4, .flow-step h4, .footer-name, .smk-header h3, .inquiry-form h3 {
+  font-weight:600; letter-spacing:-.3px;
+}
+.card-title { font-weight:600; letter-spacing:-.3px; }
+
+/* ── 내부 페이지 콘텐츠 영역 — ipzenith 톤 맞추기 ── */
+body { background:#fff; }
+.platform { background:#fff; }
+.hero-firm { font-family:var(--font-head); font-weight:500; }
 
 /* ── Responsive ── */
 @media (max-width:768px) {
@@ -1694,7 +1714,6 @@ function AppContent({ initialPatents }) {
           <div className="header-left">
             <div className="logo-area" onClick={() => setPage("browse")}>
               <div className="logo-text"><span className="logo-z">ZENITH</span><span className="logo-value">VALUE</span></div>
-              <div className="logo-sub">제니스특허법률사무소 · 기술거래</div>
             </div>
             <nav className="nav">
               <button className={`nav-btn ${page === "about" ? "active" : ""}`} onClick={() => setPage("about")}>플랫폼 소개</button>
@@ -1723,7 +1742,7 @@ function AppContent({ initialPatents }) {
               <div key={i} className={`hero-bg hero-bg-${i + 1} ${heroSlide === i ? "active" : ""}`} />
             ))}
             <div className="hero-content">
-              <div className="hero-firm">ZENITH VALUE · TECHNOLOGY TRANSFER · EST. 2003</div>
+              <div className="hero-firm">ZENITH VALUE <span className="hero-firm-sep">|</span> EST. 2003</div>
               <h1 key={`h1-${heroSlide}`}>
                 {HERO_SLIDES[heroSlide].title[0]}<br />{HERO_SLIDES[heroSlide].title[1]}
               </h1>
@@ -1737,38 +1756,11 @@ function AppContent({ initialPatents }) {
                 >
                   기술 둘러보기
                 </button>
-                <button className="hero-cta-secondary" onClick={() => setPage("upload")}>
-                  특허 등록 <span className="arrow">→</span>
+                <button className="hero-link" onClick={() => setPage("contact")}>
+                  상담 문의 <span className="arrow">→</span>
                 </button>
               </div>
-              <div className="stats-row">
-                <div className="stat-card"><div className="stat-num">{patents.length}</div><div className="stat-label">등록 기술</div></div>
-                <div className="stat-card"><div className="stat-num">{new Set(patents.map(p => p.org).filter(Boolean)).size}</div><div className="stat-label">참여 기관</div></div>
-                <div className="stat-card"><div className="stat-num">{patents.filter(p => p.status === "완료").length}</div><div className="stat-label">이전 완료</div></div>
-                <div className="stat-card"><div className="stat-num">{patents.filter(p => p.status === "협의중").length}</div><div className="stat-label">협의 진행</div></div>
-              </div>
             </div>
-            <div className="hero-dots">
-              {HERO_SLIDES.map((_, i) => (
-                <button
-                  key={i}
-                  className={`hero-dot ${heroSlide === i ? "active" : ""}`}
-                  onClick={() => setHeroSlide(i)}
-                  aria-label={`슬라이드 ${i + 1}`}
-                />
-              ))}
-            </div>
-            <button
-              className="hero-pause"
-              onClick={() => setHeroPaused(p => !p)}
-              aria-label={heroPaused ? "자동 재생" : "일시정지"}
-            >
-              {heroPaused ? (
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20" /></svg>
-              ) : (
-                <svg width="10" height="11" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" /><rect x="14" y="4" width="4" height="16" /></svg>
-              )}
-            </button>
           </section>
         )}
 
@@ -2111,12 +2103,12 @@ function AppContent({ initialPatents }) {
                     <div style={{ display: "flex", gap: 6 }}>
                       <button onClick={() => setShowKeyInput(true)} style={{
                         background: "none", border: "1px solid var(--border)", padding: "4px 12px",
-                        fontSize: 10, color: "var(--text-mid)", cursor: "pointer", fontFamily: "'Sora',sans-serif",
+                        fontSize: 10, color: "var(--text-mid)", cursor: "pointer", fontFamily: "var(--font-head)",
                         letterSpacing: 1, textTransform: "uppercase"
                       }}>변경</button>
                       <button onClick={deleteKiprisKey} style={{
                         background: "none", border: "1px solid var(--border)", padding: "4px 12px",
-                        fontSize: 10, color: "#6B1D2E", cursor: "pointer", fontFamily: "'Sora',sans-serif",
+                        fontSize: 10, color: "#6B1D2E", cursor: "pointer", fontFamily: "var(--font-head)",
                         letterSpacing: 1, textTransform: "uppercase"
                       }}>삭제</button>
                     </div>
@@ -2139,7 +2131,7 @@ function AppContent({ initialPatents }) {
                         onChange={(e) => { setKiprisKey(e.target.value); setKiprisKeySaved(false); setSavePwPrompt(false); }}
                         style={{
                           flex: 1, minWidth: 240, padding: "10px 14px", border: "1px solid var(--border)",
-                          fontSize: 13, fontFamily: "'Sora',sans-serif", outline: "none",
+                          fontSize: 13, fontFamily: "var(--font-head)", outline: "none",
                           background: "var(--white)"
                         }}
                       />
@@ -2152,14 +2144,14 @@ function AppContent({ initialPatents }) {
                             color: kiprisKey.trim() ? "#fff" : "var(--text-light)",
                             border: "none", padding: "10px 20px", fontSize: 11, fontWeight: 600,
                             letterSpacing: 2, textTransform: "uppercase", cursor: kiprisKey.trim() ? "pointer" : "default",
-                            fontFamily: "'Sora',sans-serif"
+                            fontFamily: "var(--font-head)"
                           }}
                         >암호화 저장</button>
                       ) : null}
                       {showKeyInput && !savePwPrompt && (
                         <button onClick={() => setShowKeyInput(false)} style={{
                           background: "none", border: "1px solid var(--border)", padding: "10px 14px",
-                          fontSize: 11, color: "var(--text-mid)", cursor: "pointer", fontFamily: "'Sora',sans-serif"
+                          fontSize: 11, color: "var(--text-mid)", cursor: "pointer", fontFamily: "var(--font-head)"
                         }}>취소</button>
                       )}
                     </div>
@@ -2177,17 +2169,17 @@ function AppContent({ initialPatents }) {
                             onKeyDown={(e) => e.key === "Enter" && saveKiprisKey(kiprisKey)}
                             style={{
                               flex: 1, padding: "9px 12px", border: "1px solid var(--border)",
-                              fontSize: 13, fontFamily: "'Sora',sans-serif", outline: "none"
+                              fontSize: 13, fontFamily: "var(--font-head)", outline: "none"
                             }}
                           />
                           <button onClick={() => saveKiprisKey(kiprisKey)} style={{
                             background: "#6B1D2E", color: "#fff", border: "none", padding: "9px 16px",
                             fontSize: 11, fontWeight: 600, letterSpacing: 1, textTransform: "uppercase",
-                            cursor: "pointer", fontFamily: "'Sora',sans-serif"
+                            cursor: "pointer", fontFamily: "var(--font-head)"
                           }}>확인</button>
                           <button onClick={() => { setSavePwPrompt(false); setSavePwInput(""); }} style={{
                             background: "none", border: "1px solid var(--border)", padding: "9px 12px",
-                            fontSize: 11, color: "var(--text-mid)", cursor: "pointer", fontFamily: "'Sora',sans-serif"
+                            fontSize: 11, color: "var(--text-mid)", cursor: "pointer", fontFamily: "var(--font-head)"
                           }}>취소</button>
                         </div>
                       </div>
@@ -2237,7 +2229,7 @@ function AppContent({ initialPatents }) {
                       style={{
                         padding: "10px 28px", background: smkLoading ? "var(--text-light)" : "#6B1D2E",
                         color: "#fff", border: "none", fontSize: 11, fontWeight: 600,
-                        cursor: smkLoading ? "not-allowed" : "pointer", fontFamily: "'Sora',sans-serif",
+                        cursor: smkLoading ? "not-allowed" : "pointer", fontFamily: "var(--font-head)",
                         transition: "all .2s", height: 42, letterSpacing: 2, textTransform: "uppercase"
                       }}
                     >
@@ -2504,7 +2496,7 @@ function AppContent({ initialPatents }) {
                                   color: "#6B1D2E",
                                   border: "1px solid #6B1D2E",
                                   textDecoration: "none",
-                                  fontFamily: "'Sora', sans-serif",
+                                  fontFamily: "var(--font-head)",
                                   transition: "all .2s",
                                 }}
                               >
@@ -3345,7 +3337,7 @@ function AppContent({ initialPatents }) {
                         value={adminPwInput}
                         onChange={(e) => { setAdminPwInput(e.target.value); setAdminPwError(""); }}
                         onKeyDown={(e) => e.key === "Enter" && (adminSetupMode ? null : handleAdminLogin())}
-                        style={{ padding: "12px 14px", border: "1px solid var(--border)", fontSize: 14, fontFamily: "'Sora',sans-serif", outline: "none", width: "100%" }}
+                        style={{ padding: "12px 14px", border: "1px solid var(--border)", fontSize: 14, fontFamily: "var(--font-head)", outline: "none", width: "100%" }}
                       />
                     </div>
                     {adminSetupMode && (
@@ -3357,7 +3349,7 @@ function AppContent({ initialPatents }) {
                           value={adminPwConfirm}
                           onChange={(e) => { setAdminPwConfirm(e.target.value); setAdminPwError(""); }}
                           onKeyDown={(e) => e.key === "Enter" && handleAdminLogin()}
-                          style={{ padding: "12px 14px", border: "1px solid var(--border)", fontSize: 14, fontFamily: "'Sora',sans-serif", outline: "none", width: "100%" }}
+                          style={{ padding: "12px 14px", border: "1px solid var(--border)", fontSize: 14, fontFamily: "var(--font-head)", outline: "none", width: "100%" }}
                         />
                       </div>
                     )}
@@ -3373,7 +3365,7 @@ function AppContent({ initialPatents }) {
                       <button onClick={() => setResetStep(1)} style={{
                         background: "none", border: "none", color: "var(--text-light)", fontSize: 12,
                         cursor: "pointer", marginTop: 14, width: "100%", textAlign: "center",
-                        fontFamily: "'Sora',sans-serif", letterSpacing: .3
+                        fontFamily: "var(--font-head)", letterSpacing: .3
                       }}>
                         비밀번호를 잊으셨나요?
                       </button>
@@ -3395,11 +3387,11 @@ function AppContent({ initialPatents }) {
                       <button onClick={() => setResetStep(2)} style={{
                         flex: 1, background: "#6B1D2E", color: "#fff", border: "none", padding: "12px",
                         fontSize: 12, fontWeight: 600, letterSpacing: 1, textTransform: "uppercase",
-                        cursor: "pointer", fontFamily: "'Sora',sans-serif"
+                        cursor: "pointer", fontFamily: "var(--font-head)"
                       }}>초기화 진행</button>
                       <button onClick={() => setResetStep(0)} style={{
                         flex: 1, background: "none", border: "1px solid var(--border)", padding: "12px",
-                        fontSize: 12, color: "var(--text-mid)", cursor: "pointer", fontFamily: "'Sora',sans-serif"
+                        fontSize: 12, color: "var(--text-mid)", cursor: "pointer", fontFamily: "var(--font-head)"
                       }}>돌아가기</button>
                     </div>
                   </>
@@ -3412,11 +3404,11 @@ function AppContent({ initialPatents }) {
                       <button onClick={masterReset} style={{
                         flex: 1, background: "#6B1D2E", color: "#fff", border: "none", padding: "12px",
                         fontSize: 12, fontWeight: 600, letterSpacing: 1, textTransform: "uppercase",
-                        cursor: "pointer", fontFamily: "'Sora',sans-serif"
+                        cursor: "pointer", fontFamily: "var(--font-head)"
                       }}>최종 확인 — 전체 초기화</button>
                       <button onClick={() => setResetStep(0)} style={{
                         flex: 1, background: "none", border: "1px solid var(--border)", padding: "12px",
-                        fontSize: 12, color: "var(--text-mid)", cursor: "pointer", fontFamily: "'Sora',sans-serif"
+                        fontSize: 12, color: "var(--text-mid)", cursor: "pointer", fontFamily: "var(--font-head)"
                       }}>취소</button>
                     </div>
                   </>
