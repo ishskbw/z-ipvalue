@@ -1896,8 +1896,8 @@ function AppContent({ initialPatents }) {
                 <div className="eyebrow">Registration Application</div>
                 <h2>기술 등록은<br/>신청으로 시작합니다.</h2>
                 <p className="sec-sub">
-                  보유하신 특허번호와 연락처를 남겨주시면, 제니스 담당자가 24시간 이내 연락드립니다.
-                  <span className="pending-badge">사무소 확정 필요 · 실 SLA</span>
+                  등록을 원하시는 특허 번호와 담당자 분 성함 및 직함, 연락처(이메일 또는 휴대전화 등)를 남겨주세요.
+                  특허에 대한 검토가 완료되는 대로 담당자가 연락드립니다.
                 </p>
               </div>
 
@@ -2006,8 +2006,8 @@ function AppContent({ initialPatents }) {
                   <div className="flow-step">
                     <div className="fs-num">01</div>
                     <h4>신청 접수</h4>
-                    <p>위 폼 제출 또는 이메일 접수. 24시간 이내 담당자 1차 회신.</p>
-                    <span className="fs-time">1일 이내</span>
+                    <p>위 폼 제출 또는 이메일 접수. 접수 즉시 담당자가 확인합니다.</p>
+                    <span className="fs-time">접수 즉시</span>
                   </div>
                   <div className="flow-step">
                     <div className="fs-num">02</div>
