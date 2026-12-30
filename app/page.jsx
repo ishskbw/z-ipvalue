@@ -1,7 +1,12 @@
 import Platform from './Platform';
 import { getPublishedPatents, SITE } from '../lib/patents';
 
-const PAGE_TITLES = { process: '기술이전 거래 절차', upload: '특허 등록' };
+const PAGE_TITLES = {
+  about: '플랫폼 소개',
+  process: '기술이전 절차',
+  upload: '특허 등록 신청',
+  contact: '문의하기',
+};
 // Next.js 14는 alternates.canonical이 첫 화면 주소면 ?뒤를 지운다. 그래서 같은 태그를 이 자리로 넣는다.
 const canonical = (url) => ({ alternates: { canonical: null }, icons: { other: [{ rel: 'canonical', url }] } });
 const one = (v) => (Array.isArray(v) ? v[0] : v);

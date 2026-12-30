@@ -1295,18 +1295,22 @@ function AppContent({ initialPatents }) {
               <div className="logo-sub">제니스특허법률사무소 · 기술거래</div>
             </div>
             <nav className="nav">
-              <button className={`nav-btn ${page === "browse" ? "active" : ""}`} onClick={() => setPage("browse")}>기술 찾기</button>
-              <button className={`nav-btn ${page === "upload" ? "active" : ""}`} onClick={() => setPage("upload")}>특허 등록</button>
-              <button className={`nav-btn ${page === "process" ? "active" : ""}`} onClick={() => setPage("process")}>거래 절차</button>
+              <button className={`nav-btn ${page === "about" ? "active" : ""}`} onClick={() => setPage("about")}>플랫폼 소개</button>
+              <button className={`nav-btn ${page === "browse" ? "active" : ""}`} onClick={() => setPage("browse")}>등록 기술</button>
+              <button className={`nav-btn ${page === "upload" ? "active" : ""}`} onClick={() => setPage("upload")}>특허 등록 신청</button>
+              <button className={`nav-btn ${page === "process" ? "active" : ""}`} onClick={() => setPage("process")}>이전 절차</button>
+              <button className={`nav-btn ${page === "contact" ? "active" : ""}`} onClick={() => setPage("contact")}>문의하기</button>
             </nav>
           </div>
           <div className="header-right">
-            <button className="upload-btn" onClick={() => { setPage("upload"); }}>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
-              </svg>
-              등록하기
-            </button>
+            {adminAuth && (
+              <button className="upload-btn" onClick={() => { setPage("upload"); }}>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+                등록하기
+              </button>
+            )}
           </div>
         </header>
 
@@ -2005,6 +2009,22 @@ function AppContent({ initialPatents }) {
                   </div>
                 ))}
               </div>
+            </div>
+          )}
+
+          {/* ─── ABOUT PAGE (플랫폼 소개) — 콘텐츠 작성 예정 ─── */}
+          {page === "about" && (
+            <div className="process-page">
+              <h2>플랫폼 소개</h2>
+              <p className="page-desc">콘텐츠 준비 중입니다.</p>
+            </div>
+          )}
+
+          {/* ─── CONTACT PAGE (문의하기) — 콘텐츠 작성 예정 ─── */}
+          {page === "contact" && (
+            <div className="process-page">
+              <h2>문의하기</h2>
+              <p className="page-desc">콘텐츠 준비 중입니다.</p>
             </div>
           )}
         </div>
