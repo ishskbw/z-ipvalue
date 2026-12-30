@@ -8,6 +8,21 @@ const FIELDS = ["전체", "제약", "바이오", "진단", "화장료", "식품"
 const TYPES = ["전체", "라이선스", "매각", "라이선스/매각"];
 const STATUSES = ["전체", "공개", "협의중", "완료"];
 
+const HERO_SLIDES = [
+  {
+    title: ["Valued IP,", "Verified by Zenith."],
+    desc: "제니스가 선별·검증한 사업화 유망 특허를 만나보세요. 창업사업 및 코스닥 기술특례상장 심의위원이 직접 검토합니다.",
+  },
+  {
+    title: ["Rigorously Screened,", "Strategically Priced."],
+    desc: "22년 심의 경력의 변리사가 기술의 본질과 사업성을 평가하고, 공정한 가격으로 제시합니다.",
+  },
+  {
+    title: ["Technology,", "Translated to Business."],
+    desc: "대학·공공연의 숨은 기술을 산업과 자본에 연결합니다. 라이선스에서 매각까지 전 과정을 지원합니다.",
+  },
+];
+
 const fieldColors = {
   // 바이오·의료 계열 — 녹색/청록 톤
   "제약":   { bg: "#f0ede8", text: "#7E22CE", border: "#e0dbd4" },
@@ -126,17 +141,37 @@ body { font-family:'Sora','Noto Sans KR',sans-serif; background:var(--ivory); co
 
 /* ── Hero ── */
 .hero {
-  padding:140px 32px 110px; position:relative; overflow:hidden;
+  padding:140px 32px 130px; position:relative; overflow:hidden;
+  background:#1a1815;
+}
+.hero::after {
+  content:''; position:absolute; inset:0; pointer-events:none; z-index:2;
+  background:linear-gradient(180deg, transparent 65%, rgba(26,24,21,.55) 100%);
+}
+.hero-bg {
+  position:absolute; inset:0; z-index:0;
+  opacity:0; transition:opacity 1.4s ease; pointer-events:none;
+}
+.hero-bg.active { opacity:1; }
+.hero-bg-1 {
   background:
     radial-gradient(ellipse at 18% 25%, rgba(200,154,78,.14), transparent 50%),
     radial-gradient(ellipse at 82% 80%, rgba(107,29,46,.28), transparent 55%),
     linear-gradient(180deg, #1a1815 0%, #241f1b 55%, #2a2520 100%);
 }
-.hero::after {
-  content:''; position:absolute; inset:0; pointer-events:none;
-  background:linear-gradient(180deg, transparent 65%, rgba(26,24,21,.55) 100%);
+.hero-bg-2 {
+  background:
+    radial-gradient(ellipse at 72% 28%, rgba(107,29,46,.4), transparent 55%),
+    radial-gradient(ellipse at 15% 85%, rgba(200,154,78,.12), transparent 50%),
+    linear-gradient(180deg, #1a1815 0%, #2a1a20 55%, #1f1518 100%);
 }
-.hero-content { max-width:1200px; margin:0 auto; position:relative; z-index:1; }
+.hero-bg-3 {
+  background:
+    radial-gradient(ellipse at 50% 18%, rgba(200,154,78,.17), transparent 60%),
+    radial-gradient(ellipse at 50% 92%, rgba(107,29,46,.22), transparent 60%),
+    linear-gradient(180deg, #1a1815 0%, #1f1d1a 55%, #241f1b 100%);
+}
+.hero-content { max-width:1200px; margin:0 auto; position:relative; z-index:3; }
 .hero-firm {
   font-size:12px; color:#c9b58a; letter-spacing:4px; text-transform:uppercase;
   margin-bottom:36px; font-weight:500;
@@ -144,8 +179,37 @@ body { font-family:'Sora','Noto Sans KR',sans-serif; background:var(--ivory); co
 .hero h1 {
   font-family:'DM Serif Display',serif; font-size:76px; font-weight:400;
   color:#fff; line-height:1.05; letter-spacing:-1.5px;
+  animation:heroFadeIn .9s ease;
 }
-.hero-desc { font-size:16px; color:#d5d0ca; max-width:600px; margin-top:32px; line-height:1.8; word-break:keep-all; }
+.hero-desc {
+  font-size:16px; color:#d5d0ca; max-width:600px; margin-top:32px; line-height:1.8; word-break:keep-all;
+  animation:heroFadeIn .9s ease .15s both;
+}
+@keyframes heroFadeIn {
+  from { opacity:0; transform:translateY(14px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+.hero-dots {
+  position:absolute; left:0; right:0; bottom:38px; z-index:5;
+  display:flex; justify-content:center; gap:10px; pointer-events:none;
+}
+.hero-dot {
+  width:36px; height:2px; background:rgba(255,255,255,.22); border:none;
+  padding:0; cursor:pointer; pointer-events:auto;
+  transition:background .3s, height .2s;
+}
+.hero-dot:hover { background:rgba(255,255,255,.45); }
+.hero-dot.active { background:#c9b58a; height:3px; }
+
+.hero-pause {
+  position:absolute; right:36px; bottom:28px; z-index:5;
+  width:40px; height:40px; border-radius:50%;
+  background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.22);
+  color:#d5d0ca; cursor:pointer; transition:all .2s;
+  display:flex; align-items:center; justify-content:center;
+}
+.hero-pause:hover { background:rgba(255,255,255,.14); color:#fff; border-color:rgba(255,255,255,.4); }
 
 .hero-cta-row { margin-top:48px; display:flex; gap:24px; align-items:center; flex-wrap:wrap; }
 .hero-cta-primary {
@@ -451,9 +515,12 @@ body { font-family:'Sora','Noto Sans KR',sans-serif; background:var(--ivory); co
 @media (max-width:768px) {
   .header { padding:0 16px; height:60px; }
   .nav { display:none; }
-  .hero { padding:72px 16px 72px; }
+  .hero { padding:72px 16px 90px; }
   .hero h1 { font-size:38px; }
   .hero-firm { font-size:11px; letter-spacing:2.5px; margin-bottom:24px; }
+  .hero-dots { bottom:28px; }
+  .hero-dot { width:28px; }
+  .hero-pause { right:16px; bottom:18px; width:34px; height:34px; }
   .hero-cta-row { margin-top:32px; gap:14px; }
   .hero-cta-primary { padding:13px 26px; }
   .content { padding:20px 16px; }
@@ -608,6 +675,15 @@ function AppContent({ initialPatents }) {
     });
     return () => subscription.unsubscribe();
   }, []);
+
+  // Hero carousel state
+  const [heroSlide, setHeroSlide] = useState(0);
+  const [heroPaused, setHeroPaused] = useState(false);
+  useEffect(() => {
+    if (page !== "browse" || heroPaused) return;
+    const t = setInterval(() => setHeroSlide(s => (s + 1) % 3), 6000);
+    return () => clearInterval(t);
+  }, [page, heroPaused]);
 
   // Search state
   const [pdfUrl, setPdfUrl] = useState(null);
@@ -1237,12 +1313,16 @@ function AppContent({ initialPatents }) {
         {/* Hero (browse page only) */}
         {page === "browse" && (
           <section className="hero">
+            {HERO_SLIDES.map((_, i) => (
+              <div key={i} className={`hero-bg hero-bg-${i + 1} ${heroSlide === i ? "active" : ""}`} />
+            ))}
             <div className="hero-content">
               <div className="hero-firm">ZENITH VALUE · TECHNOLOGY TRANSFER · EST. 2003</div>
-              <h1>Valued IP,<br/>Verified by Zenith.</h1>
-              <p className="hero-desc">
-                제니스가 선별·검증한 사업화 유망 특허를 만나보세요.
-                창업사업 및 코스닥 기술특례상장 심의위원이 직접 검토합니다.
+              <h1 key={`h1-${heroSlide}`}>
+                {HERO_SLIDES[heroSlide].title[0]}<br />{HERO_SLIDES[heroSlide].title[1]}
+              </h1>
+              <p className="hero-desc" key={`desc-${heroSlide}`}>
+                {HERO_SLIDES[heroSlide].desc}
               </p>
               <div className="hero-cta-row">
                 <button
@@ -1262,6 +1342,27 @@ function AppContent({ initialPatents }) {
                 <div className="stat-card"><div className="stat-num">{patents.filter(p => p.status === "협의중").length}</div><div className="stat-label">협의 진행</div></div>
               </div>
             </div>
+            <div className="hero-dots">
+              {HERO_SLIDES.map((_, i) => (
+                <button
+                  key={i}
+                  className={`hero-dot ${heroSlide === i ? "active" : ""}`}
+                  onClick={() => setHeroSlide(i)}
+                  aria-label={`슬라이드 ${i + 1}`}
+                />
+              ))}
+            </div>
+            <button
+              className="hero-pause"
+              onClick={() => setHeroPaused(p => !p)}
+              aria-label={heroPaused ? "자동 재생" : "일시정지"}
+            >
+              {heroPaused ? (
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20" /></svg>
+              ) : (
+                <svg width="10" height="11" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" /><rect x="14" y="4" width="4" height="16" /></svg>
+              )}
+            </button>
           </section>
         )}
 
