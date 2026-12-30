@@ -151,25 +151,24 @@ body { font-family:'Sora','Noto Sans KR',sans-serif; background:var(--ivory); co
 .hero-bg {
   position:absolute; inset:0; z-index:0;
   opacity:0; transition:opacity 1.4s ease; pointer-events:none;
+  background-size:cover; background-position:center;
 }
 .hero-bg.active { opacity:1; }
-.hero-bg-1 {
+/* 공통 오버레이 — 왼쪽 가독성 + 상하 암부 (모든 슬라이드 동일 농도 → 전환 시 밝기 일관) */
+.hero-bg::before {
+  content:''; position:absolute; inset:0;
   background:
-    radial-gradient(ellipse at 18% 25%, rgba(200,154,78,.14), transparent 50%),
-    radial-gradient(ellipse at 82% 80%, rgba(107,29,46,.28), transparent 55%),
-    linear-gradient(180deg, #1a1815 0%, #241f1b 55%, #2a2520 100%);
+    linear-gradient(180deg, rgba(26,24,21,.55) 0%, rgba(26,24,21,.3) 40%, rgba(26,24,21,.7) 100%),
+    linear-gradient(90deg, rgba(26,24,21,.78) 0%, rgba(26,24,21,.5) 40%, rgba(26,24,21,.15) 80%);
+}
+.hero-bg-1 {
+  background-image:url('https://images.unsplash.com/photo-1639775425635-fd86a889f2a7?w=2000&q=80&fm=jpg&auto=format&fit=crop');
 }
 .hero-bg-2 {
-  background:
-    radial-gradient(ellipse at 72% 28%, rgba(107,29,46,.4), transparent 55%),
-    radial-gradient(ellipse at 15% 85%, rgba(200,154,78,.12), transparent 50%),
-    linear-gradient(180deg, #1a1815 0%, #2a1a20 55%, #1f1518 100%);
+  background-image:url('https://images.unsplash.com/photo-1631816285219-c6af3851e360?w=2000&q=80&fm=jpg&auto=format&fit=crop');
 }
 .hero-bg-3 {
-  background:
-    radial-gradient(ellipse at 50% 18%, rgba(200,154,78,.17), transparent 60%),
-    radial-gradient(ellipse at 50% 92%, rgba(107,29,46,.22), transparent 60%),
-    linear-gradient(180deg, #1a1815 0%, #1f1d1a 55%, #241f1b 100%);
+  background-image:url('https://images.unsplash.com/photo-1779736572729-8c42111da7c2?w=2000&q=80&fm=jpg&auto=format&fit=crop');
 }
 .hero-content { max-width:1200px; margin:0 auto; position:relative; z-index:3; }
 .hero-firm {
