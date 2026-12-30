@@ -15,7 +15,7 @@ const HERO_SLIDES = [
   },
   {
     title: ["Rigorously Screened,", "Strategically Priced."],
-    desc: "22년 심의 경력의 변리사가 기술의 본질과 사업성을 평가하고, 공정한 가격으로 제시합니다.",
+    desc: "코스닥 기술특례상장·보건신기술 심의위원 경력의 변리사가 기술의 본질과 사업성을 평가하여, 공정한 가격으로 제시합니다.",
   },
   {
     title: ["Technology,", "Translated to Business."],
@@ -143,6 +143,7 @@ body { font-family:'Sora','Noto Sans KR',sans-serif; background:var(--ivory); co
 .hero {
   padding:140px 32px 130px; position:relative; overflow:hidden;
   background:#1a1815;
+  min-height:820px;
 }
 .hero::after {
   content:''; position:absolute; inset:0; pointer-events:none; z-index:2;
@@ -514,7 +515,7 @@ body { font-family:'Sora','Noto Sans KR',sans-serif; background:var(--ivory); co
 @media (max-width:768px) {
   .header { padding:0 16px; height:60px; }
   .nav { display:none; }
-  .hero { padding:72px 16px 90px; }
+  .hero { padding:72px 16px 90px; min-height:560px; }
   .hero h1 { font-size:38px; }
   .hero-firm { font-size:11px; letter-spacing:2.5px; margin-bottom:24px; }
   .hero-dots { bottom:28px; }
