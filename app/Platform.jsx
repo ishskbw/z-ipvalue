@@ -2913,7 +2913,7 @@ function AppContent({ initialPatents }) {
               <div className="iz-feature">
                 <div
                   className="iz-feature-photo"
-                  style={{ backgroundImage: "url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1600&q=80&fm=jpg&auto=format&fit=crop')" }}
+                  style={{ backgroundImage: "url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1600&q=80&fm=jpg&auto=format&fit=crop')" }}
                 />
                 <div className="iz-feature-panel">
                   <div style={{ fontSize: 11, letterSpacing: 2.5, color: "var(--gold-light)", marginBottom: 20, fontWeight: 600, textTransform: "uppercase" }}>
