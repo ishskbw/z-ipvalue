@@ -482,10 +482,10 @@ body { font-family:var(--font-body); background:#fff; color:var(--text); font-we
   font-family:var(--font-display); font-size:22px; font-weight:400; color:#fff; flex-shrink:0; z-index:1;
 }
 .step-content {
-  flex:1; background:var(--white); padding:24px 28px;
-  border:1px solid var(--border); transition:all .3s;
+  flex:1; background:transparent; padding:12px 0 36px 0;
+  border:none; border-bottom:1px solid var(--border); transition:all .3s;
 }
-.step-content:hover { border-color:var(--oxblood); box-shadow:var(--shadow-lg); }
+.step-content:hover { background:transparent; }
 .step-content h3 { font-family:var(--font-head); font-size:20px; font-weight:400; margin-bottom:6px; color:var(--dark); }
 .step-content p { font-size:13px; color:var(--text-mid); line-height:1.65; margin-bottom:10px; }
 .step-roles { display:flex; gap:6px; flex-wrap:wrap; }
@@ -750,28 +750,30 @@ body { font-family:var(--font-body); background:#fff; color:var(--text); font-we
   width:120px;
 }
 
-/* ── Deal-type cards (매각/전용실시/통상실시) ── */
-.deal-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; }
+/* ── Deal-type items (매각/전용실시/통상실시) · editorial ── */
+.deal-grid { display:block; }
 .deal-card {
-  background:var(--white); border:1px solid var(--border); padding:28px;
-  display:flex; flex-direction:column;
+  background:transparent; border:none; padding:28px 0;
+  border-top:1px solid var(--border);
+  display:grid; grid-template-columns:200px 1fr; gap:40px; align-items:start;
 }
+.deal-card:first-child { border-top:none; padding-top:0; }
 .deal-card .dc-label {
-  font-size:11px; letter-spacing:2px; text-transform:uppercase;
-  color:var(--oxblood); margin-bottom:12px; font-weight:600;
+  font-size:12px; letter-spacing:.3px;
+  color:var(--oxblood); margin-bottom:8px; font-weight:700;
 }
 .deal-card h4 {
-  font-family:var(--font-head); font-size:22px; font-weight:400;
-  color:var(--dark); margin-bottom:16px;
+  font-family:var(--font-head); font-size:22px; font-weight:700;
+  color:var(--dark); margin-bottom:0; letter-spacing:-.3px;
 }
-.deal-card .dc-body { font-size:13px; color:var(--text-mid); line-height:1.7; flex:1; }
+.deal-card .dc-body { font-size:14px; color:var(--text-mid); line-height:1.8; }
 .deal-card .dc-meta {
-  margin-top:20px; padding-top:16px; border-top:1px solid var(--border);
-  font-size:12px; color:var(--text-light); line-height:1.6;
+  margin-top:14px; padding-top:14px; border-top:1px solid var(--border);
+  font-size:13px; color:var(--text-light); line-height:1.7;
 }
 .deal-card .dc-meta strong {
-  color:var(--dark); font-weight:600; display:block; margin-bottom:4px;
-  font-size:10px; letter-spacing:1.5px; text-transform:uppercase;
+  color:var(--oxblood); font-weight:700; display:block; margin-bottom:4px;
+  font-size:11px; letter-spacing:.3px;
 }
 
 /* ── FAQ accordion ── */
@@ -795,58 +797,67 @@ body { font-family:var(--font-body); background:#fff; color:var(--text); font-we
 .faq-item.open .faq-a { max-height:500px; padding:0 0 20px; }
 .faq-a p { font-size:13.5px; color:var(--text-mid); line-height:1.8; }
 
-/* ── Case cards (실제 거래 사례) ── */
-.case-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; }
+/* ── Case items · editorial ── */
+.case-grid { display:block; }
 .case-card {
-  background:var(--white); border:1px solid var(--border);
-  padding:24px; display:flex; flex-direction:column;
+  background:transparent; border:none; border-top:1px solid var(--border);
+  padding:28px 0; display:grid; grid-template-columns:200px 1fr; gap:40px; align-items:start;
 }
+.case-card:first-child { border-top:none; padding-top:0; }
 .case-card .cc-tag {
-  font-size:10px; letter-spacing:2px; text-transform:uppercase;
-  color:var(--oxblood); margin-bottom:10px; font-weight:600;
+  font-size:12px; letter-spacing:.3px;
+  color:var(--oxblood); margin-bottom:0; font-weight:700;
 }
 .case-card h4 {
-  font-family:var(--font-head); font-size:18px; font-weight:400;
-  color:var(--dark); margin-bottom:12px; line-height:1.35;
+  font-family:var(--font-head); font-size:21px; font-weight:700;
+  color:var(--dark); margin-bottom:12px; letter-spacing:-.3px; line-height:1.3;
 }
-.case-card p { font-size:12.5px; color:var(--text-mid); line-height:1.7; flex:1; }
+.case-card p { font-size:14px; color:var(--text-mid); line-height:1.75; margin-bottom:12px; }
 .case-card .cc-meta {
-  margin-top:16px; padding-top:14px; border-top:1px solid var(--border);
-  font-size:11px; color:var(--text-light); letter-spacing:.5px;
-  display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+  margin-top:0; padding-top:0; border-top:none;
+  font-size:12px; color:var(--text-light); letter-spacing:.3px;
+  display:flex; gap:20px; flex-wrap:wrap;
 }
 
-/* ── Contact category cards (문의 유형 분기) ── */
-.cat-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; margin-bottom:40px; }
+/* ── Contact category · editorial (box 해체, 가로 가로지르는 선택 영역) ── */
+.cat-grid { display:block; margin-bottom:0; }
 .cat-card {
-  background:var(--white); border:1px solid var(--border); padding:28px 24px;
-  cursor:pointer; transition:all .25s; text-align:left;
-  font-family:inherit; color:inherit;
+  background:transparent; border:none; border-top:1px solid var(--border);
+  padding:24px 8px; cursor:pointer; transition:all .2s; text-align:left;
+  font-family:inherit; color:inherit; width:100%;
+  display:grid; grid-template-columns:40px 180px 1fr auto; gap:28px; align-items:center;
 }
-.cat-card:hover, .cat-card.active {
-  border-color:var(--oxblood); background:var(--ivory);
-}
-.cat-card .cc-icon { font-size:28px; margin-bottom:14px; }
+.cat-card:first-child { border-top:none; }
+.cat-card:hover { padding-left:16px; }
+.cat-card.active { background:var(--ivory); border-top-color:var(--oxblood); }
+.cat-card.active + .cat-card { border-top-color:var(--oxblood); }
+.cat-card .cc-icon { font-size:24px; margin-bottom:0; }
 .cat-card h4 {
-  font-family:var(--font-head); font-size:17px; font-weight:400;
-  color:var(--dark); margin-bottom:8px;
+  font-family:var(--font-head); font-size:18px; font-weight:700;
+  color:var(--dark); margin-bottom:0; letter-spacing:-.3px;
 }
-.cat-card p { font-size:12px; color:var(--text-mid); line-height:1.6; }
+.cat-card p { font-size:13px; color:var(--text-mid); line-height:1.6; margin:0; }
+.cat-card .cc-arrow {
+  font-size:16px; color:var(--text-light); transition:all .2s;
+}
+.cat-card:hover .cc-arrow, .cat-card.active .cc-arrow { color:var(--oxblood); transform:translateX(4px); }
 
-/* ── Contact info list (연락 수단) ── */
-.contact-info { display:grid; grid-template-columns:repeat(2, 1fr); gap:20px; margin-top:48px; }
+/* ── Contact info list · plain rows ── */
+.contact-info { display:block; margin-top:0; }
 .ci-item {
-  background:var(--white); border:1px solid var(--border); padding:24px;
+  background:transparent; border:none; border-top:1px solid var(--border);
+  padding:22px 0; display:grid; grid-template-columns:160px 1fr; gap:40px; align-items:center;
 }
+.ci-item:first-child { border-top:none; padding-top:0; }
 .ci-item .ci-label {
-  font-size:10px; letter-spacing:2px; text-transform:uppercase;
-  color:var(--text-light); margin-bottom:10px; font-weight:600;
+  font-size:12px; letter-spacing:.3px;
+  color:var(--oxblood); margin-bottom:0; font-weight:700;
 }
-.ci-item .ci-value { font-size:15px; color:var(--dark); font-weight:500; }
+.ci-item .ci-value { font-size:17px; color:var(--dark); font-weight:600; }
 .ci-item .ci-value a { color:var(--oxblood); text-decoration:none; }
 
-/* ── Simple application form (등록 신청 · 문의) ── */
-.app-form { background:var(--white); border:1px solid var(--border); padding:40px; }
+/* ── Simple application form (등록 신청 · 문의) · flat editorial ── */
+.app-form { background:transparent; border:none; padding:0; }
 .app-form .ff-row { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:20px; }
 .app-form .ff-row.single { grid-template-columns:1fr; }
 .app-form label {
@@ -879,23 +890,25 @@ body { font-family:var(--font-body); background:#fff; color:var(--text); font-we
 
 /* ── Inline 3-step flow ── */
 .flow-row { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; }
+.flow-row { display:grid; grid-template-columns:repeat(3, 1fr); gap:0; border-top:1px solid var(--border); }
 .flow-step {
-  background:var(--white); border:1px solid var(--border); padding:24px;
+  background:transparent; border:none; border-right:1px solid var(--border); padding:32px 24px;
   position:relative;
 }
+.flow-step:last-child { border-right:none; }
 .flow-step .fs-num {
-  font-family:var(--font-display); font-size:32px; color:var(--oxblood);
-  line-height:1; margin-bottom:12px;
+  font-family:var(--font-display); font-size:36px; color:var(--oxblood);
+  line-height:1; margin-bottom:16px;
 }
 .flow-step h4 {
-  font-family:var(--font-head); font-size:17px; font-weight:400;
-  color:var(--dark); margin-bottom:8px;
+  font-family:var(--font-head); font-size:19px; font-weight:700;
+  color:var(--dark); margin-bottom:10px; letter-spacing:-.3px;
 }
-.flow-step p { font-size:12.5px; color:var(--text-mid); line-height:1.65; }
+.flow-step p { font-size:13px; color:var(--text-mid); line-height:1.75; }
 .flow-step .fs-time {
-  display:inline-block; margin-top:10px; font-size:10px; letter-spacing:1.5px;
-  text-transform:uppercase; color:var(--text-light); padding:3px 8px;
-  background:var(--ivory);
+  display:inline-block; margin-top:12px; font-size:11px; letter-spacing:.5px;
+  color:var(--oxblood); font-weight:600; padding:0;
+  background:transparent;
 }
 
 /* ── Footer ── */
@@ -1971,48 +1984,60 @@ function AppContent({ initialPatents }) {
                 </p>
               </div>
 
-              {/* 2. 등록 조건 안내 */}
-              <div className="sec">
-                <h3 className="sec-title">등록 조건</h3>
-                <p className="sec-desc">플랫폼에 올릴 수 있는 특허와, 현재로서는 받지 않는 특허를 사전에 안내합니다.</p>
-                <div className="compare">
-                  <div className="compare-col us">
-                    <h4>등록 가능</h4>
-                    <ul>
-                      <li>공개되거나 등록 완료된 국내외 특허</li>
-                      <li>특허권이 유효하게 존속 중인 특허</li>
-                      <li>출원인 또는 양수인(기관 포함)이 직접 신청하는 경우</li>
-                      <li>사업화 가능성이 1차 평가를 통과한 특허</li>
-                    </ul>
-                  </div>
-                  <div className="compare-col limit">
-                    <h4>등록 불가 <span className="pending-badge">사무소 확정 필요</span></h4>
-                    <ul>
-                      <li>[사무소 확정 필요] 예: 분쟁·소송 중인 특허</li>
-                      <li>[사무소 확정 필요] 예: 존속기간 만료가 임박한 특허</li>
-                      <li>[사무소 확정 필요] 예: 연차료 미납 상태의 특허</li>
-                      <li>[사무소 확정 필요] 예: 제3자 라이선스가 걸려 있어 거래가 복잡한 경우</li>
-                    </ul>
+              {/* 2. 등록 조건 안내 — editorial */}
+              <div className="iz-split">
+                <div className="iz-split-left">
+                  <h3>등록<br/>조건</h3>
+                  <p className="iz-sub">플랫폼에 올릴 수 있는 특허와, 현재로서는 받지 않는 특허를 사전에 안내합니다.</p>
+                </div>
+                <div className="iz-split-right">
+                  <div className="compare">
+                    <div className="compare-col us">
+                      <h4>등록 가능</h4>
+                      <ul>
+                        <li>공개되거나 등록 완료된 국내외 특허</li>
+                        <li>특허권이 유효하게 존속 중인 특허</li>
+                        <li>출원인 또는 양수인(기관 포함)이 직접 신청하는 경우</li>
+                        <li>사업화 가능성이 1차 평가를 통과한 특허</li>
+                      </ul>
+                    </div>
+                    <div className="compare-col limit">
+                      <h4>등록 불가 <span className="pending-badge">사무소 확정</span></h4>
+                      <ul>
+                        <li>[사무소 확정 필요] 예: 분쟁·소송 중인 특허</li>
+                        <li>[사무소 확정 필요] 예: 존속기간 만료가 임박한 특허</li>
+                        <li>[사무소 확정 필요] 예: 연차료 미납 상태의 특허</li>
+                        <li>[사무소 확정 필요] 예: 제3자 라이선스가 걸려 있어 거래가 복잡한 경우</li>
+                      </ul>
+                    </div>
                   </div>
                 </div>
               </div>
 
-              {/* 3. 수수료 정책 */}
-              <div className="sec">
-                <h3 className="sec-title">
-                  수수료 정책
-                  <span className="pending-badge">사무소 확정 필요</span>
-                </h3>
-                <div className="pending-block">
-                  <strong>콘텐츠 작성 대기 중</strong>
-                  등록 수수료 구조(무료 · 유료 · 성공보수)와 거래 완료 시 성공보수 비율을 사무소에서 확정해주시면 이 자리에 명시합니다.
+              {/* 3. 수수료 정책 — editorial */}
+              <div className="iz-split">
+                <div className="iz-split-left">
+                  <h3>수수료<br/>정책</h3>
+                  <p className="iz-sub">
+                    등록 수수료 구조와 성공보수 비율을 사무소 확정 후 이 자리에 명시합니다.
+                    <span className="pending-badge">사무소 확정 필요</span>
+                  </p>
+                </div>
+                <div className="iz-split-right">
+                  <div className="pending-block">
+                    <strong>콘텐츠 작성 대기 중</strong>
+                    등록 수수료 구조(무료 · 유료 · 성공보수)와 거래 완료 시 성공보수 비율을 사무소에서 확정해주시면 이 자리에 명시합니다.
+                  </div>
                 </div>
               </div>
 
-              {/* 4. 신청 폼 */}
-              <div className="sec">
-                <h3 className="sec-title">등록 신청 폼</h3>
-                <p className="sec-desc">아래 항목을 작성하여 제출하시면 제니스특허법률사무소({FIRM_EMAIL})로 이메일이 발송됩니다.</p>
+              {/* 4. 신청 폼 — editorial */}
+              <div className="iz-split">
+                <div className="iz-split-left">
+                  <h3>등록 신청<br/>폼</h3>
+                  <p className="iz-sub">아래 항목을 작성하여 제출하시면 제니스특허법률사무소({FIRM_EMAIL})로 이메일이 발송됩니다.</p>
+                </div>
+                <div className="iz-split-right">
                 <div className="app-form">
                   <div className="ff-row single">
                     <div>
@@ -2066,57 +2091,67 @@ function AppContent({ initialPatents }) {
                   </div>
                   <button className="ff-submit" onClick={submitApply}>📧 등록 신청 접수</button>
                 </div>
+                </div>
               </div>
 
-              {/* 5. 등록 프로세스 요약 */}
-              <div className="sec">
-                <h3 className="sec-title">등록 프로세스</h3>
-                <p className="sec-desc">신청부터 플랫폼 게시까지 이렇게 진행됩니다.</p>
-                <div className="flow-row">
-                  <div className="flow-step">
-                    <div className="fs-num">01</div>
-                    <h4>신청 접수</h4>
-                    <p>위 폼 제출 또는 이메일 접수. 접수 즉시 담당자가 확인합니다.</p>
-                    <span className="fs-time">접수 즉시</span>
-                  </div>
-                  <div className="flow-step">
-                    <div className="fs-num">02</div>
-                    <h4>사무소 검토</h4>
-                    <p>특허 유효성 · 공유권 상태 · 사업화 가능성 1차 평가 후 등록 여부 결정.</p>
-                    <span className="fs-time">3~5영업일 <span className="pending-badge" style={{ marginLeft: 4 }}>SLA 확정 필요</span></span>
-                  </div>
-                  <div className="flow-step">
-                    <div className="fs-num">03</div>
-                    <h4>플랫폼 게시</h4>
-                    <p>공개 요약서 작성 후 Z-IPValue에 게시. 보유자 확인 후 공개.</p>
-                    <span className="fs-time">1~2일</span>
+              {/* 5. 등록 프로세스 요약 — editorial */}
+              <div className="iz-split">
+                <div className="iz-split-left">
+                  <h3>등록<br/>프로세스</h3>
+                  <p className="iz-sub">신청부터 플랫폼 게시까지 이렇게 진행됩니다.</p>
+                </div>
+                <div className="iz-split-right">
+                  <div className="flow-row">
+                    <div className="flow-step">
+                      <div className="fs-num">01</div>
+                      <h4>신청 접수</h4>
+                      <p>위 폼 제출 또는 이메일 접수. 접수 즉시 담당자가 확인합니다.</p>
+                      <span className="fs-time">접수 즉시</span>
+                    </div>
+                    <div className="flow-step">
+                      <div className="fs-num">02</div>
+                      <h4>사무소 검토</h4>
+                      <p>특허 유효성 · 공유권 상태 · 사업화 가능성 1차 평가 후 등록 여부 결정.</p>
+                      <span className="fs-time">3~5영업일<span className="pending-badge" style={{ marginLeft: 6 }}>SLA 확정</span></span>
+                    </div>
+                    <div className="flow-step">
+                      <div className="fs-num">03</div>
+                      <h4>플랫폼 게시</h4>
+                      <p>공개 요약서 작성 후 Z-IPValue에 게시. 보유자 확인 후 공개.</p>
+                      <span className="fs-time">1~2일</span>
+                    </div>
                   </div>
                 </div>
               </div>
 
-              {/* 6. FAQ */}
-              <div className="sec">
-                <h3 className="sec-title">
-                  자주 묻는 질문
-                  <span className="pending-badge">사무소 확정 필요 · 답변</span>
-                </h3>
-                <div className="faq-list">
-                  {[
-                    { q: "등록에 비용이 드나요?", a: "[사무소 확정 필요] 수수료 정책이 확정되면 이 자리에 명시됩니다." },
-                    { q: "등록이 거절되는 사유는 무엇인가요?", a: "[사무소 확정 필요] 일반적으로는 특허 유효성 미달, 분쟁 중, 사업화 가능성 평가 미통과 등의 사유가 있습니다. 거절 시 서면 피드백을 제공합니다." },
-                    { q: "비공개 등록도 가능한가요?", a: "[사무소 확정 필요] 보유자가 원하는 경우, 요약서를 공개하지 않고 사무소 내부 레퍼런스로만 보관하는 비공개 등록 옵션을 운영할 수 있습니다." },
-                    { q: "등록 후 중도 철회가 가능한가요?", a: "[사무소 확정 필요] 거래 협상 개시 이전에는 보유자가 언제든 철회 요청할 수 있습니다. 협상 개시 후 철회는 상대방과의 조율이 필요합니다." },
-                  ].map((item, i) => (
-                    <div key={i} className={`faq-item ${faqOpen === `apply-${i}` ? "open" : ""}`}>
-                      <button className="faq-q" onClick={() => setFaqOpen(faqOpen === `apply-${i}` ? null : `apply-${i}`)}>
-                        {item.q}
-                        <span className="faq-icon">+</span>
-                      </button>
-                      <div className="faq-a">
-                        <p>{item.a}</p>
+              {/* 6. FAQ — editorial */}
+              <div className="iz-split">
+                <div className="iz-split-left">
+                  <h3>자주 묻는<br/>질문</h3>
+                  <p className="iz-sub">
+                    등록 신청 전에 자주 받는 질문입니다. 답변은 사무소 확정 후 업데이트됩니다.
+                    <span className="pending-badge">사무소 확정 필요 · 답변</span>
+                  </p>
+                </div>
+                <div className="iz-split-right">
+                  <div className="faq-list">
+                    {[
+                      { q: "등록에 비용이 드나요?", a: "[사무소 확정 필요] 수수료 정책이 확정되면 이 자리에 명시됩니다." },
+                      { q: "등록이 거절되는 사유는 무엇인가요?", a: "[사무소 확정 필요] 일반적으로는 특허 유효성 미달, 분쟁 중, 사업화 가능성 평가 미통과 등의 사유가 있습니다. 거절 시 서면 피드백을 제공합니다." },
+                      { q: "비공개 등록도 가능한가요?", a: "[사무소 확정 필요] 보유자가 원하는 경우, 요약서를 공개하지 않고 사무소 내부 레퍼런스로만 보관하는 비공개 등록 옵션을 운영할 수 있습니다." },
+                      { q: "등록 후 중도 철회가 가능한가요?", a: "[사무소 확정 필요] 거래 협상 개시 이전에는 보유자가 언제든 철회 요청할 수 있습니다. 협상 개시 후 철회는 상대방과의 조율이 필요합니다." },
+                    ].map((item, i) => (
+                      <div key={i} className={`faq-item ${faqOpen === `apply-${i}` ? "open" : ""}`}>
+                        <button className="faq-q" onClick={() => setFaqOpen(faqOpen === `apply-${i}` ? null : `apply-${i}`)}>
+                          {item.q}
+                          <span className="faq-icon">+</span>
+                        </button>
+                        <div className="faq-a">
+                          <p>{item.a}</p>
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
@@ -2738,100 +2773,108 @@ function AppContent({ initialPatents }) {
                 </table>
               </div>
 
-              {/* 4. 거래 형태 가이드 */}
-              <div className="sec">
-                <h3 className="sec-title">거래 형태 가이드</h3>
-                <p className="sec-desc">대표적인 세 가지 거래 형태와 각 형태가 유리한 상황을 비교합니다.</p>
-                <div className="deal-grid">
-                  <div className="deal-card">
-                    <div className="dc-label">Assignment</div>
-                    <h4>매각 (양도)</h4>
-                    <p className="dc-body">
-                      특허권 자체를 완전히 넘기는 거래입니다. 보유자는 일시에 대가를 받고 기술에서 손을 떼며,
-                      수요기업은 해당 특허에 대한 모든 권리를 획득합니다.
-                    </p>
-                    <div className="dc-meta">
-                      <strong>유리한 상황</strong>
-                      보유 기관이 비핵심 기술을 정리하려는 경우 · 수요기업이 독점적 사업화를 원하는 경우
-                    </div>
-                  </div>
-                  <div className="deal-card">
-                    <div className="dc-label">Exclusive License</div>
-                    <h4>전용실시권</h4>
-                    <p className="dc-body">
-                      특정 기업에 특허를 배타적으로 사용할 권리를 줍니다. 보유자는 소유권을 유지하면서
-                      로열티를 받고, 수요기업은 사실상 독점 지위를 확보합니다.
-                    </p>
-                    <div className="dc-meta">
-                      <strong>유리한 상황</strong>
-                      보유자가 기술과 로열티를 함께 원하는 경우 · 수요기업이 시장 선점을 노리는 경우
-                    </div>
-                  </div>
-                  <div className="deal-card">
-                    <div className="dc-label">Non-exclusive License</div>
-                    <h4>통상실시권</h4>
-                    <p className="dc-body">
-                      여러 기업에 비배타적으로 특허 사용권을 줍니다. 보유자는 다수로부터 로열티를 받고,
-                      수요기업은 상대적으로 저렴한 비용으로 기술을 활용합니다.
-                    </p>
-                    <div className="dc-meta">
-                      <strong>유리한 상황</strong>
-                      기술이 광범위하게 활용 가능한 경우 · 수요기업이 핵심 기술은 아니지만 필요한 경우
-                    </div>
-                  </div>
+              {/* 4. 거래 형태 가이드 — editorial */}
+              <div className="iz-split">
+                <div className="iz-split-left">
+                  <h3>거래 형태<br/>가이드</h3>
+                  <p className="iz-sub">대표적인 세 가지 거래 형태와 각 형태가 유리한 상황을 나란히 둡니다.</p>
                 </div>
-              </div>
-
-              {/* 5. FAQ */}
-              <div className="sec">
-                <h3 className="sec-title">
-                  자주 묻는 질문
-                  <span className="pending-badge">사무소 확정 필요 · 답변 전반</span>
-                </h3>
-                <p className="sec-desc">거래를 검토하실 때 자주 받는 질문입니다. 답변은 플랫폼 운영 정책 및 사무소 확정 후 업데이트됩니다.</p>
-                <div className="faq-list">
-                  {[
-                    { q: "매각과 라이선스 중 어느 쪽이 유리한가요?", a: "[사무소 확정 필요] 기술의 핵심성, 보유 기관의 기술 포트폴리오, 수요기업의 전략에 따라 다릅니다. 매각은 일시 현금화, 라이선스는 지속 수익 확보에 유리합니다." },
-                    { q: "로열티율의 상한은 어떻게 결정되나요?", a: "[사무소 확정 필요] 기술 분야와 시장 규모에 따라 일반적으로 매출의 2~10% 범위에서 결정됩니다. 본 플랫폼은 유사 거래 레퍼런스를 제공하여 협상을 지원합니다." },
-                    { q: "특허권이 공유 상태인데 거래 가능한가요?", a: "[사무소 확정 필요] 공유 특허권자 전원의 동의가 필요합니다. 사무소가 공유권자 간 합의서 작성을 지원합니다." },
-                    { q: "해외 특허 거래도 가능한가요?", a: "[사무소 확정 필요] 국내외 특허 모두 등록 가능합니다. 해외 특허의 경우 현지 법률 검토를 위해 해외 파트너 네트워크를 활용합니다." },
-                    { q: "거래 진행 중에 특허가 소멸되면 어떻게 되나요?", a: "[사무소 확정 필요] 존속기간 만료, 연차료 미납 등으로 소멸되면 거래는 자동 종료됩니다. 거래 진행 중에는 사무소가 특허 유효성을 모니터링합니다." },
-                    { q: "기술 실사 비용은 누가 부담하나요?", a: "[사무소 확정 필요] 일반적으로 수요기업이 부담합니다. 보유자가 사업화 자료를 사전 준비한 경우 간이 실사로 대체되기도 합니다." },
-                  ].map((item, i) => (
-                    <div key={i} className={`faq-item ${faqOpen === i ? "open" : ""}`}>
-                      <button className="faq-q" onClick={() => setFaqOpen(faqOpen === i ? null : i)}>
-                        {item.q}
-                        <span className="faq-icon">+</span>
-                      </button>
-                      <div className="faq-a">
-                        <p>{item.a}</p>
+                <div className="iz-split-right">
+                  <div className="deal-grid">
+                    <div className="deal-card">
+                      <div>
+                        <div className="dc-label">Assignment</div>
+                        <h4>매각 (양도)</h4>
+                      </div>
+                      <div>
+                        <p className="dc-body">특허권 자체를 완전히 넘기는 거래입니다. 보유자는 일시에 대가를 받고 기술에서 손을 떼며, 수요기업은 해당 특허에 대한 모든 권리를 획득합니다.</p>
+                        <div className="dc-meta"><strong>유리한 상황</strong>보유 기관이 비핵심 기술을 정리하려는 경우 · 수요기업이 독점적 사업화를 원하는 경우</div>
                       </div>
                     </div>
-                  ))}
+                    <div className="deal-card">
+                      <div>
+                        <div className="dc-label">Exclusive License</div>
+                        <h4>전용실시권</h4>
+                      </div>
+                      <div>
+                        <p className="dc-body">특정 기업에 특허를 배타적으로 사용할 권리를 줍니다. 보유자는 소유권을 유지하면서 로열티를 받고, 수요기업은 사실상 독점 지위를 확보합니다.</p>
+                        <div className="dc-meta"><strong>유리한 상황</strong>보유자가 기술과 로열티를 함께 원하는 경우 · 수요기업이 시장 선점을 노리는 경우</div>
+                      </div>
+                    </div>
+                    <div className="deal-card">
+                      <div>
+                        <div className="dc-label">Non-exclusive License</div>
+                        <h4>통상실시권</h4>
+                      </div>
+                      <div>
+                        <p className="dc-body">여러 기업에 비배타적으로 특허 사용권을 줍니다. 보유자는 다수로부터 로열티를 받고, 수요기업은 상대적으로 저렴한 비용으로 기술을 활용합니다.</p>
+                        <div className="dc-meta"><strong>유리한 상황</strong>기술이 광범위하게 활용 가능한 경우 · 수요기업이 핵심 기술은 아니지만 필요한 경우</div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
 
-              {/* 6. 실제 거래 사례 */}
-              <div className="sec">
-                <h3 className="sec-title">
-                  실제 거래 사례
-                  <span className="pending-badge">사무소 확정 필요 · 사례 1~3건</span>
-                </h3>
-                <p className="sec-desc">사무소가 지원한 대표 거래 사례입니다. 당사자 익명 처리 후 공개합니다.</p>
-                <div className="pending-block">
-                  <strong>콘텐츠 작성 대기 중</strong>
-                  사무소 측에서 공개 가능한 거래 사례 1~3건(기술 분야 · 거래 형태 · 소요 기간 · 거래 의미)을 제공해주시면 이 자리에 사례 카드 형태로 삽입합니다.
+              {/* 5. FAQ — editorial */}
+              <div className="iz-split">
+                <div className="iz-split-left">
+                  <h3>자주 묻는<br/>질문</h3>
+                  <p className="iz-sub">
+                    거래를 검토하실 때 자주 받는 질문입니다. 답변은 플랫폼 운영 정책 및 사무소 확정 후 업데이트됩니다.
+                    <span className="pending-badge">사무소 확정 필요 · 답변</span>
+                  </p>
+                </div>
+                <div className="iz-split-right">
+                  <div className="faq-list">
+                    {[
+                      { q: "매각과 라이선스 중 어느 쪽이 유리한가요?", a: "[사무소 확정 필요] 기술의 핵심성, 보유 기관의 기술 포트폴리오, 수요기업의 전략에 따라 다릅니다. 매각은 일시 현금화, 라이선스는 지속 수익 확보에 유리합니다." },
+                      { q: "로열티율의 상한은 어떻게 결정되나요?", a: "[사무소 확정 필요] 기술 분야와 시장 규모에 따라 일반적으로 매출의 2~10% 범위에서 결정됩니다. 본 플랫폼은 유사 거래 레퍼런스를 제공하여 협상을 지원합니다." },
+                      { q: "특허권이 공유 상태인데 거래 가능한가요?", a: "[사무소 확정 필요] 공유 특허권자 전원의 동의가 필요합니다. 사무소가 공유권자 간 합의서 작성을 지원합니다." },
+                      { q: "해외 특허 거래도 가능한가요?", a: "[사무소 확정 필요] 국내외 특허 모두 등록 가능합니다. 해외 특허의 경우 현지 법률 검토를 위해 해외 파트너 네트워크를 활용합니다." },
+                      { q: "거래 진행 중에 특허가 소멸되면 어떻게 되나요?", a: "[사무소 확정 필요] 존속기간 만료, 연차료 미납 등으로 소멸되면 거래는 자동 종료됩니다. 거래 진행 중에는 사무소가 특허 유효성을 모니터링합니다." },
+                      { q: "기술 실사 비용은 누가 부담하나요?", a: "[사무소 확정 필요] 일반적으로 수요기업이 부담합니다. 보유자가 사업화 자료를 사전 준비한 경우 간이 실사로 대체되기도 합니다." },
+                    ].map((item, i) => (
+                      <div key={i} className={`faq-item ${faqOpen === i ? "open" : ""}`}>
+                        <button className="faq-q" onClick={() => setFaqOpen(faqOpen === i ? null : i)}>
+                          {item.q}
+                          <span className="faq-icon">+</span>
+                        </button>
+                        <div className="faq-a">
+                          <p>{item.a}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* 6. 실제 거래 사례 — editorial */}
+              <div className="iz-split">
+                <div className="iz-split-left">
+                  <h3>실제<br/>거래 사례</h3>
+                  <p className="iz-sub">
+                    사무소가 지원한 대표 거래 사례입니다. 당사자 익명 처리 후 공개합니다.
+                    <span className="pending-badge">사무소 확정 필요 · 사례 1~3건</span>
+                  </p>
+                </div>
+                <div className="iz-split-right">
+                  <div className="pending-block">
+                    <strong>콘텐츠 작성 대기 중</strong>
+                    사무소 측에서 공개 가능한 거래 사례 1~3건(기술 분야 · 거래 형태 · 소요 기간 · 거래 의미)을 제공해주시면 이 자리에 사례 형태로 삽입합니다.
+                  </div>
                 </div>
               </div>
 
               {/* 7. CTA */}
               <div className="sec">
                 <div className="cta-band">
-                  <h3>준비되셨다면, 다음 단계로.</h3>
-                  <p>보유 기술 등록을 신청하거나, 거래 상담을 요청할 수 있습니다.</p>
+                  <div>
+                    <h3>준비되셨다면,<br/>다음 단계로.</h3>
+                    <p>보유 기술 등록을 신청하거나, 거래 상담을 요청할 수 있습니다.</p>
+                  </div>
                   <div className="cta-band-row">
                     <button className="cta-band-btn primary" onClick={() => setPage("upload")}>특허 등록 신청</button>
-                    <button className="cta-band-btn ghost" onClick={() => setPage("contact")}>문의하기</button>
+                    <button className="cta-band-btn ghost" onClick={() => setPage("contact")}>문의하기 →</button>
                   </div>
                 </div>
               </div>
@@ -3030,38 +3073,45 @@ function AppContent({ initialPatents }) {
                 <h2>지금 담당자와<br/>연결됩니다.</h2>
                 <p className="sec-sub">
                   기술 매입·라이선스 상담, 플랫폼 등록 상담, 그 외 어떤 문의든 아래에서 접수해주세요.
-                  영업시간 기준 24시간 이내 회신 드립니다.
-                  <span className="pending-badge">사무소 확정 필요 · 실 SLA</span>
+                  영업시간 기준 담당자가 확인 후 회신 드립니다.
                 </p>
               </div>
 
-              {/* 2. 문의 유형 분기 카드 */}
-              <div className="sec">
-                <h3 className="sec-title">문의 유형을 선택해주세요</h3>
-                <p className="sec-desc">선택한 유형에 따라 담당자가 배정됩니다. 유형을 결정하기 어려우면 '그 외'를 선택하세요.</p>
-                <div className="cat-grid">
-                  {[
-                    { k: "buy", icon: "💰", title: "기술 매입·라이선스", desc: "등록된 기술을 매입하거나 실시권을 획득하고 싶은 수요 기업·투자자용" },
-                    { k: "register", icon: "📥", title: "특허 등록 상담", desc: "보유 특허를 플랫폼에 등록하거나, 등록 전 가치 평가가 필요한 기관용" },
-                    { k: "etc", icon: "💬", title: "그 외 (언론·제휴·일반)", desc: "언론 취재, 제휴 제안, 기타 문의 등 위 두 유형에 속하지 않는 경우" },
-                  ].map(c => (
-                    <button
-                      key={c.k}
-                      className={`cat-card ${contactForm.category === c.k ? "active" : ""}`}
-                      onClick={() => setContactForm({ ...contactForm, category: c.k })}
-                    >
-                      <div className="cc-icon">{c.icon}</div>
-                      <h4>{c.title}</h4>
-                      <p>{c.desc}</p>
-                    </button>
-                  ))}
+              {/* 2. 문의 유형 분기 — editorial */}
+              <div className="iz-split">
+                <div className="iz-split-left">
+                  <h3>문의 유형을<br/>선택해주세요</h3>
+                  <p className="iz-sub">선택한 유형에 따라 담당자가 배정됩니다. 유형을 결정하기 어려우면 '그 외'를 선택하세요.</p>
+                </div>
+                <div className="iz-split-right">
+                  <div className="cat-grid">
+                    {[
+                      { k: "buy", icon: "💰", title: "기술 매입·라이선스", desc: "등록된 기술을 매입하거나 실시권을 획득하고 싶은 수요 기업·투자자용" },
+                      { k: "register", icon: "📥", title: "특허 등록 상담", desc: "보유 특허를 플랫폼에 등록하거나, 등록 전 가치 평가가 필요한 기관용" },
+                      { k: "etc", icon: "💬", title: "그 외 (언론·제휴·일반)", desc: "언론 취재, 제휴 제안, 기타 문의 등 위 두 유형에 속하지 않는 경우" },
+                    ].map(c => (
+                      <button
+                        key={c.k}
+                        className={`cat-card ${contactForm.category === c.k ? "active" : ""}`}
+                        onClick={() => setContactForm({ ...contactForm, category: c.k })}
+                      >
+                        <div className="cc-icon">{c.icon}</div>
+                        <h4>{c.title}</h4>
+                        <p>{c.desc}</p>
+                        <span className="cc-arrow">→</span>
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
 
-              {/* 3. 문의 폼 */}
-              <div className="sec">
-                <h3 className="sec-title">문의 내용</h3>
-                <p className="sec-desc">폼 제출 시 제니스특허법률사무소({FIRM_EMAIL})로 이메일이 발송됩니다.</p>
+              {/* 3. 문의 폼 — editorial */}
+              <div className="iz-split">
+                <div className="iz-split-left">
+                  <h3>문의<br/>내용</h3>
+                  <p className="iz-sub">폼 제출 시 제니스특허법률사무소({FIRM_EMAIL})로 이메일이 발송됩니다.</p>
+                </div>
+                <div className="iz-split-right">
                 <div className="app-form">
                   <div className="ff-row">
                     <div>
@@ -3102,28 +3152,33 @@ function AppContent({ initialPatents }) {
                   </div>
                   <button className="ff-submit" onClick={submitContact}>📧 문의 접수</button>
                 </div>
+                </div>
               </div>
 
-              {/* 4. 대안 연락 수단 */}
-              <div className="sec">
-                <h3 className="sec-title">폼 없이 바로 연결하기</h3>
-                <p className="sec-desc">폼이 번거로우시면 아래 경로로 직접 연락주셔도 됩니다.</p>
-                <div className="contact-info">
-                  <div className="ci-item">
-                    <div className="ci-label">📧 대표 이메일</div>
-                    <div className="ci-value"><a href={`mailto:${FIRM_EMAIL}`}>{FIRM_EMAIL}</a></div>
-                  </div>
-                  <div className="ci-item">
-                    <div className="ci-label">📞 대표 전화</div>
-                    <div className="ci-value"><a href="tel:+8228883066">+82-2-888-3066</a></div>
-                  </div>
-                  <div className="ci-item">
-                    <div className="ci-label">🏢 사무소 주소 <span className="pending-badge">확정 필요</span></div>
-                    <div className="ci-value" style={{ fontSize: 13, color: "var(--text-light)" }}>[사무소 주소 공개 범위 결정 후 게시]</div>
-                  </div>
-                  <div className="ci-item">
-                    <div className="ci-label">⏰ 영업시간 <span className="pending-badge">확정 필요</span></div>
-                    <div className="ci-value" style={{ fontSize: 13, color: "var(--text-light)" }}>[평일 09:00~18:00 등 확정 후 게시]</div>
+              {/* 4. 대안 연락 수단 — editorial */}
+              <div className="iz-split">
+                <div className="iz-split-left">
+                  <h3>폼 없이<br/>바로 연결</h3>
+                  <p className="iz-sub">폼이 번거로우시면 아래 경로로 직접 연락주셔도 됩니다.</p>
+                </div>
+                <div className="iz-split-right">
+                  <div className="contact-info">
+                    <div className="ci-item">
+                      <div className="ci-label">대표 이메일</div>
+                      <div className="ci-value"><a href={`mailto:${FIRM_EMAIL}`}>{FIRM_EMAIL}</a></div>
+                    </div>
+                    <div className="ci-item">
+                      <div className="ci-label">대표 전화</div>
+                      <div className="ci-value"><a href="tel:+8228883066">+82-2-888-3066</a></div>
+                    </div>
+                    <div className="ci-item">
+                      <div className="ci-label">사무소 주소 <span className="pending-badge">확정 필요</span></div>
+                      <div className="ci-value" style={{ fontSize: 14, color: "var(--text-light)", fontWeight: 400 }}>[주소 공개 범위 결정 후 게시]</div>
+                    </div>
+                    <div className="ci-item">
+                      <div className="ci-label">영업시간 <span className="pending-badge">확정 필요</span></div>
+                      <div className="ci-value" style={{ fontSize: 14, color: "var(--text-light)", fontWeight: 400 }}>[평일 09:00~18:00 등 확정 후 게시]</div>
+                    </div>
                   </div>
                 </div>
               </div>
