@@ -537,59 +537,126 @@ body { font-family:var(--font-body); background:#fff; color:var(--text); font-we
   letter-spacing:1.5px; text-transform:uppercase;
 }
 
-/* ── Value cards (3-col) ── */
-.value-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:24px; }
-.value-card {
-  background:var(--white); border:1px solid var(--border); padding:32px 28px;
-  position:relative; transition:all .3s;
+/* ── Editorial asymmetric layout (ipzenith 패턴) ── */
+.iz-split {
+  display:grid; grid-template-columns:1fr 1.6fr; gap:80px;
+  padding:100px 0; border-top:1px solid var(--border);
 }
-.value-card:hover { border-color:var(--oxblood); box-shadow:var(--shadow-lg); }
+.iz-split:first-of-type { border-top:none; padding-top:40px; }
+.iz-split-left h3 {
+  font-family:var(--font-head); font-size:42px; font-weight:700;
+  line-height:1.15; letter-spacing:-1.2px; color:var(--dark); margin-bottom:20px;
+}
+.iz-split-left .iz-sub {
+  font-size:15px; color:var(--text-mid); line-height:1.7; max-width:360px;
+}
+.iz-split-right .iz-row {
+  padding:28px 0; border-top:1px solid var(--border);
+}
+.iz-split-right .iz-row:first-child { border-top:none; padding-top:0; }
+.iz-row .iz-label {
+  font-size:12px; font-weight:700; color:var(--oxblood);
+  letter-spacing:.3px; margin-bottom:10px;
+}
+.iz-row h4 {
+  font-family:var(--font-head); font-size:22px; font-weight:700;
+  color:var(--dark); margin-bottom:12px; letter-spacing:-.3px; line-height:1.3;
+}
+.iz-row p { font-size:14px; color:var(--text-mid); line-height:1.8; }
+.iz-row ul { list-style:none; padding:0; margin:12px 0 0; }
+.iz-row li {
+  padding:6px 0 6px 18px; position:relative;
+  font-size:13.5px; color:var(--text-mid); line-height:1.6;
+}
+.iz-row li::before {
+  content:''; position:absolute; left:0; top:15px; width:10px; height:1px;
+  background:var(--text-light);
+}
+
+/* ── Full-bleed split (사진 + 옥스블러드 패널) ── */
+.iz-feature {
+  display:grid; grid-template-columns:1fr 1fr; min-height:620px;
+  margin:100px -32px 100px; width:calc(100% + 64px);
+}
+.iz-feature-photo {
+  background-size:cover; background-position:center;
+}
+.iz-feature-panel {
+  background:var(--oxblood); color:#fff;
+  padding:72px 64px; display:flex; flex-direction:column; justify-content:center;
+}
+.iz-feature-panel h3 {
+  font-family:var(--font-head); font-size:38px; font-weight:700;
+  color:#fff; line-height:1.2; letter-spacing:-1px; margin-bottom:20px;
+}
+.iz-feature-panel .iz-feature-lead {
+  font-size:15px; color:rgba(255,255,255,.82); line-height:1.75; margin-bottom:40px;
+  max-width:460px;
+}
+.iz-feature-panel .iz-feature-item {
+  padding:22px 0; border-top:1px solid rgba(255,255,255,.18);
+}
+.iz-feature-panel .iz-feature-item:first-of-type { border-top:none; padding-top:0; }
+.iz-feature-panel .iz-feature-item h4 {
+  font-family:var(--font-head); font-size:19px; font-weight:700;
+  color:#fff; margin-bottom:4px; letter-spacing:-.2px;
+}
+.iz-feature-panel .iz-feature-item .iz-feature-sub {
+  font-size:12px; color:var(--gold-light); font-weight:600; margin-bottom:8px;
+}
+.iz-feature-panel .iz-feature-item p {
+  font-size:13.5px; color:rgba(255,255,255,.78); line-height:1.7;
+}
+
+/* ── Legacy value-grid kept for compatibility (process page etc) ── */
+.value-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:60px; padding:20px 0; }
+.value-card { background:transparent; border:none; padding:0; }
+.value-card:hover { border-color:transparent; box-shadow:none; }
 .value-card .vc-num {
-  font-family:var(--font-display); font-size:40px; color:var(--oxblood);
-  line-height:1; margin-bottom:16px;
+  font-family:var(--font-display); font-size:44px; color:var(--oxblood);
+  line-height:1; margin-bottom:20px;
 }
 .value-card h4 {
-  font-family:var(--font-head); font-size:20px; font-weight:400;
-  color:var(--dark); margin-bottom:12px;
+  font-family:var(--font-head); font-size:21px; font-weight:700;
+  color:var(--dark); margin-bottom:14px; letter-spacing:-.3px;
 }
-.value-card p { font-size:13.5px; color:var(--text-mid); line-height:1.7; }
+.value-card p { font-size:14px; color:var(--text-mid); line-height:1.75; }
 
-/* ── Compare 2-col (좌우 대비) ── */
-.compare { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
-.compare-col {
-  background:var(--white); border:1px solid var(--border); padding:32px;
-}
-.compare-col.limit { border-top:3px solid #d0d0d0; }
-.compare-col.us { border-top:3px solid var(--oxblood); }
+/* ── Compare 2-col (좌우 대비) — 박스 보더 제거, 플랫 editorial ── */
+.compare { display:grid; grid-template-columns:1fr 1fr; gap:80px; padding:12px 0; }
+.compare-col { background:transparent; border:none; padding:0; }
 .compare-col h4 {
-  font-size:11px; letter-spacing:2.5px; text-transform:uppercase;
-  color:var(--text-light); margin-bottom:20px; font-weight:600;
+  font-size:12px; letter-spacing:.3px;
+  color:var(--text-light); margin-bottom:24px; font-weight:700;
 }
 .compare-col.us h4 { color:var(--oxblood); }
 .compare-col ul { list-style:none; padding:0; margin:0; }
 .compare-col li {
-  padding:14px 0 14px 20px; position:relative;
-  border-bottom:1px solid var(--border);
-  font-size:13.5px; color:var(--text-mid); line-height:1.6;
+  padding:16px 0 16px 20px; position:relative;
+  border-top:1px solid var(--border);
+  font-size:14px; color:var(--text-mid); line-height:1.7;
 }
-.compare-col li:last-child { border-bottom:none; }
+.compare-col li:first-child { border-top:none; padding-top:0; }
+.compare-col li:first-child::before { top:10px; }
 .compare-col li::before {
-  content:''; position:absolute; left:0; top:22px; width:10px; height:1px;
+  content:''; position:absolute; left:0; top:26px; width:10px; height:1px;
   background:var(--text-light);
 }
 .compare-col.us li::before { background:var(--oxblood); }
 
-/* ── Operating principles 4항 ── */
-.principles { display:grid; grid-template-columns:repeat(2, 1fr); gap:20px; }
+/* ── Operating principles — 박스/좌측 바 완전 제거, 세로 리스트 ── */
+.principles { display:block; }
 .principle {
-  padding:24px 28px; background:var(--white);
-  border-left:3px solid var(--oxblood);
+  padding:28px 0; background:transparent; border:none;
+  border-top:1px solid var(--border); display:grid;
+  grid-template-columns:260px 1fr; gap:48px;
 }
+.principle:first-child { border-top:none; padding-top:0; }
 .principle h4 {
-  font-family:var(--font-head); font-size:18px; font-weight:400;
-  color:var(--dark); margin-bottom:10px;
+  font-family:var(--font-head); font-size:20px; font-weight:700;
+  color:var(--dark); margin-bottom:0; letter-spacing:-.3px;
 }
-.principle p { font-size:13px; color:var(--text-mid); line-height:1.7; }
+.principle p { font-size:14px; color:var(--text-mid); line-height:1.8; margin:0; }
 
 /* ── Stats strip ── */
 .stats-strip {
@@ -641,20 +708,21 @@ body { font-family:var(--font-body); background:#fff; color:var(--text); font-we
 .firm-card li:last-child { border-bottom:none; }
 .firm-card li strong { color:#fff; font-weight:400; text-align:right; }
 
-/* ── CTA Band (하단) ── */
+/* ── CTA Band — ivory 박스 제거, 플랫 editorial ── */
 .cta-band {
-  background:var(--ivory); border:1px solid var(--border);
-  padding:48px 40px; text-align:center;
+  background:transparent; border:none; border-top:1px solid var(--border);
+  padding:72px 0 0; text-align:left;
+  display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:end;
 }
 .cta-band h3 {
-  font-family:var(--font-head); font-size:28px; font-weight:400;
-  color:var(--dark); margin-bottom:12px;
+  font-family:var(--font-head); font-size:36px; font-weight:700;
+  color:var(--dark); margin-bottom:16px; letter-spacing:-1px; line-height:1.2;
 }
-.cta-band p { font-size:14px; color:var(--text-mid); margin-bottom:28px; }
-.cta-band-row { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+.cta-band p { font-size:15px; color:var(--text-mid); margin:0; line-height:1.7; }
+.cta-band-row { display:flex; gap:28px; justify-content:flex-start; align-items:center; flex-wrap:wrap; }
 .cta-band-btn {
-  padding:14px 32px; font-size:12px; font-weight:600; letter-spacing:2px;
-  text-transform:uppercase; cursor:pointer; font-family:var(--font-head);
+  padding:16px 34px; font-size:13px; font-weight:600; letter-spacing:1px;
+  cursor:pointer; font-family:var(--font-head);
   transition:all .2s;
 }
 .cta-band-btn.primary {
@@ -662,9 +730,10 @@ body { font-family:var(--font-body); background:#fff; color:var(--text); font-we
 }
 .cta-band-btn.primary:hover { background:#52172a; }
 .cta-band-btn.ghost {
-  background:none; color:var(--dark); border:1px solid var(--dark);
+  background:none; color:var(--dark); border:none; padding:16px 0;
+  border-bottom:1px solid var(--dark);
 }
-.cta-band-btn.ghost:hover { background:var(--dark); color:#fff; }
+.cta-band-btn.ghost:hover { color:var(--oxblood); border-bottom-color:var(--oxblood); }
 
 /* ── Role matrix table (이전 절차) ── */
 .role-matrix { width:100%; border-collapse:collapse; font-size:12.5px; }
@@ -908,6 +977,15 @@ body { background:#fff; }
   .role-matrix { font-size:11.5px; }
   .role-matrix th, .role-matrix td { padding:10px 12px; }
   .role-matrix tbody th { width:90px; }
+  .iz-split { grid-template-columns:1fr; gap:36px; padding:64px 0; }
+  .iz-split-left h3 { font-size:30px; }
+  .iz-feature { grid-template-columns:1fr; margin:64px -16px; width:calc(100% + 32px); min-height:0; }
+  .iz-feature-photo { min-height:260px; }
+  .iz-feature-panel { padding:48px 28px; }
+  .iz-feature-panel h3 { font-size:28px; }
+  .principle { grid-template-columns:1fr; gap:10px; padding:20px 0; }
+  .cta-band { grid-template-columns:1fr; gap:28px; }
+  .cta-band h3 { font-size:26px; }
 }`;
 
 function TRLBar({ level }) {
@@ -2760,7 +2838,7 @@ function AppContent({ initialPatents }) {
             </div>
           )}
 
-          {/* ─── ABOUT PAGE (플랫폼 소개) ─── */}
+          {/* ─── ABOUT PAGE (플랫폼 소개) · ipzenith editorial 레이아웃 ─── */}
           {page === "about" && (
             <div>
               {/* 1. Page Hero */}
@@ -2773,91 +2851,110 @@ function AppContent({ initialPatents }) {
                 </p>
               </div>
 
-              {/* 2. 3가치 카드 */}
-              <div className="sec">
-                <h3 className="sec-title">Z-IPValue를 떠받치는 세 가지</h3>
-                <p className="sec-desc">마켓플레이스 이상의 역할을 하기 위해, 다음 세 축으로 플랫폼을 운영합니다.</p>
-                <div className="value-grid">
-                  <div className="value-card">
-                    <div className="vc-num">01</div>
-                    <h4>엄선된 기술</h4>
-                    <p>사업화 가능성이 1차 검증된 특허만 등록됩니다. 심의위원 경력의 변리사가 기술의 본질과 시장성을 직접 평가한 뒤 플랫폼에 올립니다.</p>
+              {/* 2. 3가치 — asymmetric editorial */}
+              <div className="iz-split">
+                <div className="iz-split-left">
+                  <h3>Z-IPValue를<br/>떠받치는 세 축</h3>
+                  <p className="iz-sub">마켓플레이스 이상의 역할을 하기 위해, 다음 세 축으로 플랫폼을 운영합니다.</p>
+                </div>
+                <div className="iz-split-right">
+                  <div className="iz-row">
+                    <div className="iz-label">엄선된 기술</div>
+                    <h4>사업화 가능성을 사전 검증합니다</h4>
+                    <p>심의위원 경력의 변리사가 기술의 본질과 시장성을 직접 평가한 뒤, 1차 검증을 통과한 특허만 플랫폼에 올립니다. 숫자를 늘리기보다, 신호를 지킵니다.</p>
                   </div>
-                  <div className="value-card">
-                    <div className="vc-num">02</div>
-                    <h4>법무 기반 신뢰</h4>
-                    <p>제니스특허법률사무소가 전 과정을 법률적으로 뒷받침합니다. NDA 체결부터 계약 완료까지 리스크 관리와 분쟁 예방이 플랫폼 안에서 가능합니다.</p>
+                  <div className="iz-row">
+                    <div className="iz-label">법무 기반 신뢰</div>
+                    <h4>거래 이후까지 법률적으로 뒷받침합니다</h4>
+                    <p>제니스특허법률사무소가 전 과정을 책임집니다. NDA 체결부터 계약 완료, 권리 이전 등록까지 리스크 관리와 분쟁 예방이 플랫폼 안에서 처리됩니다.</p>
                   </div>
-                  <div className="value-card">
-                    <div className="vc-num">03</div>
-                    <h4>End-to-End 지원</h4>
-                    <p>단순 매칭에서 끝나지 않습니다. 기술 실사, 조건 협상, 계약서 작성, 특허권 이전 또는 실시권 설정까지 하나의 창구에서 처리합니다.</p>
+                  <div className="iz-row">
+                    <div className="iz-label">End-to-End 지원</div>
+                    <h4>단일 창구에서 거래가 완결됩니다</h4>
+                    <p>단순 매칭에서 끝나지 않습니다. 기술 실사, 조건 협상, 계약서 작성, 특허권 이전 또는 실시권 설정까지 — 각 단계마다 외부 조력자를 찾을 필요가 없습니다.</p>
                   </div>
                 </div>
               </div>
 
-              {/* 3. 왜 Z-IPValue? (비교) */}
-              <div className="sec">
-                <h3 className="sec-title">
-                  왜 Z-IPValue인가
-                  <span className="pending-badge">사무소 확정 필요 · 비교 대상 명기 여부</span>
-                </h3>
-                <p className="sec-desc">기존 기술거래 채널이 겪어온 한계와 Z-IPValue가 선택한 접근 방식을 나란히 둡니다.</p>
-                <div className="compare">
-                  <div className="compare-col limit">
-                    <h4>기존 거래소의 한계</h4>
-                    <ul>
-                      <li>기술 설명이 요약에 그쳐, 실제 사업화 가능성 판단이 어렵습니다.</li>
-                      <li>거래 이후 법률 리스크 관리가 보유자·수요자 각자의 몫으로 남습니다.</li>
-                      <li>매칭 이후 실사·협상·계약 단계마다 외부 조력자를 따로 찾아야 합니다.</li>
-                      <li>가격 산정 기준이 불투명하여, 거래 결렬이 잦습니다.</li>
-                    </ul>
-                  </div>
-                  <div className="compare-col us">
-                    <h4>Z-IPValue의 접근</h4>
-                    <ul>
-                      <li>심의위원 경력의 변리사가 등록 전 기술 가치와 시장성을 사전 평가합니다.</li>
-                      <li>NDA·계약·권리이전까지 사무소가 법률적 관리 주체로 끝까지 함께합니다.</li>
-                      <li>탐색부터 계약까지 단일 창구에서 처리되어 거래 완결성이 높아집니다.</li>
-                      <li>공정 거래 가격 산정 기준을 사전에 제시하여, 협상 효율을 끌어올립니다.</li>
-                    </ul>
-                  </div>
+              {/* 3. 왜 Z-IPValue — 플랫 compare */}
+              <div className="iz-split">
+                <div className="iz-split-left">
+                  <h3>왜 Z-IPValue 인가</h3>
+                  <p className="iz-sub">
+                    기존 기술거래 채널이 겪어온 한계와 Z-IPValue가 선택한 접근 방식을 나란히 둡니다.
+                    <span className="pending-badge">사무소 확정 필요 · 비교 대상 명기 여부</span>
+                  </p>
                 </div>
-              </div>
-
-              {/* 4. 운영 사무소 */}
-              <div className="sec">
-                <h3 className="sec-title">
-                  운영 사무소
-                  <span className="pending-badge">사무소 확정 필요 · 노출 범위</span>
-                </h3>
-                <p className="sec-desc">Z-IPValue는 제니스특허법률사무소(ipzenith.com)가 설계·운영합니다.</p>
-                <div className="firm-card">
-                  <div>
-                    <div className="fc-label">Operating Office</div>
-                    <div className="fc-name">제니스특허법률사무소</div>
-                    <div className="fc-sub">
-                      Est. 2003 · 특허·상표·디자인의 출원·심판·소송과 기술사업화 자문을 수행하는
-                      종합 지식재산 로펌입니다.
+                <div className="iz-split-right">
+                  <div className="compare">
+                    <div className="compare-col limit">
+                      <h4>기존 거래소의 한계</h4>
+                      <ul>
+                        <li>기술 설명이 요약에 그쳐, 실제 사업화 가능성 판단이 어렵습니다.</li>
+                        <li>거래 이후 법률 리스크 관리가 보유자·수요자 각자의 몫으로 남습니다.</li>
+                        <li>매칭 이후 실사·협상·계약 단계마다 외부 조력자를 따로 찾아야 합니다.</li>
+                        <li>가격 산정 기준이 불투명하여, 거래 결렬이 잦습니다.</li>
+                      </ul>
                     </div>
-                    <a href="https://ipzenith.com" target="_blank" rel="noopener" className="fc-link">
-                      사무소 홈페이지 →
-                    </a>
+                    <div className="compare-col us">
+                      <h4>Z-IPValue 의 접근</h4>
+                      <ul>
+                        <li>심의위원 경력의 변리사가 등록 전 기술 가치와 시장성을 사전 평가합니다.</li>
+                        <li>NDA·계약·권리이전까지 사무소가 법률적 관리 주체로 끝까지 함께합니다.</li>
+                        <li>탐색부터 계약까지 단일 창구에서 처리되어 거래 완결성이 높아집니다.</li>
+                        <li>공정 거래 가격 산정 기준을 사전에 제시하여, 협상 효율을 끌어올립니다.</li>
+                      </ul>
+                    </div>
                   </div>
-                  <ul>
-                    <li><span>설립</span><strong>2003년</strong></li>
-                    <li><span>누적 처리 건수</span><strong>[사무소 확정 필요]</strong></li>
-                    <li><span>해외 파트너 네트워크</span><strong>[사무소 확정 필요]</strong></li>
-                    <li><span>심의위원 자격</span><strong>코스닥 기술특례상장 · 보건신기술(NET) · 창업사업</strong></li>
-                  </ul>
                 </div>
               </div>
 
-              {/* 5. 운영 원칙 */}
-              <div className="sec">
-                <h3 className="sec-title">플랫폼 운영 원칙</h3>
-                <p className="sec-desc">Z-IPValue가 흔들리지 않도록, 아래 네 가지를 운영 원칙으로 둡니다.</p>
-                <div className="principles">
+              {/* 4. 운영 사무소 — full-bleed photo + oxblood panel */}
+              <div className="iz-feature">
+                <div
+                  className="iz-feature-photo"
+                  style={{ backgroundImage: "url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1600&q=80&fm=jpg&auto=format&fit=crop')" }}
+                />
+                <div className="iz-feature-panel">
+                  <div style={{ fontSize: 11, letterSpacing: 2.5, color: "var(--gold-light)", marginBottom: 20, fontWeight: 600, textTransform: "uppercase" }}>
+                    Operating Office
+                  </div>
+                  <h3>제니스특허법률사무소가<br/>직접 운영합니다</h3>
+                  <p className="iz-feature-lead">
+                    Z-IPValue는 2003년 설립된 제니스특허법률사무소가 설계·운영합니다.
+                    특허·상표·디자인의 출원·심판·소송과 기술사업화 자문을 수행해온 종합 지식재산 로펌입니다.
+                  </p>
+                  <div className="iz-feature-item">
+                    <div className="iz-feature-sub">업력</div>
+                    <h4>Since 2003</h4>
+                    <p>국내 지식재산 업무는 물론 국외 다양한 IP 업무를 함께 수행해왔습니다.</p>
+                  </div>
+                  <div className="iz-feature-item">
+                    <div className="iz-feature-sub">공식 심의위원 자격</div>
+                    <h4>코스닥 기술특례상장 · 보건신기술(NET) · 창업사업</h4>
+                    <p>정부 주요 프로그램의 공식 심의위원으로 활동하며, 평가 기준을 현장에 녹여냅니다.</p>
+                  </div>
+                  <div className="iz-feature-item">
+                    <div className="iz-feature-sub">네트워크</div>
+                    <h4>국내외 파트너 <span className="pending-badge" style={{ background:'rgba(255,255,255,.14)', color:'var(--gold-light)', border:'1px solid rgba(255,255,255,.3)' }}>사무소 확정</span></h4>
+                    <p>해외 특허 거래의 경우 현지 법률 검토를 위해 해외 파트너 네트워크를 활용합니다.</p>
+                  </div>
+                  <a
+                    href="https://ipzenith.com" target="_blank" rel="noopener"
+                    style={{ marginTop: 32, color: "var(--gold-light)", fontSize: 13, fontWeight: 600, letterSpacing: .5, textDecoration: "none", borderBottom: "1px solid var(--gold-light)", paddingBottom: 3, display: "inline-flex", alignItems: "center", gap: 8, alignSelf: "flex-start" }}
+                  >
+                    사무소 홈페이지에서 더 보기 →
+                  </a>
+                </div>
+              </div>
+
+              {/* 5. 운영 원칙 — asymmetric editorial */}
+              <div className="iz-split">
+                <div className="iz-split-left">
+                  <h3>플랫폼 운영<br/>원칙</h3>
+                  <p className="iz-sub">Z-IPValue가 흔들리지 않도록, 아래 네 가지를 운영 원칙으로 둡니다.</p>
+                </div>
+                <div className="iz-split-right">
                   <div className="principle">
                     <h4>등록 기준</h4>
                     <p>특허권이 유효하게 존속 중이고, 사업화 가능성 평가를 통과한 기술만 게시합니다. 분쟁 중이거나 존속기간이 임박한 특허는 등록되지 않습니다.</p>
@@ -2878,28 +2975,32 @@ function AppContent({ initialPatents }) {
               </div>
 
               {/* 6. 숫자로 보는 플랫폼 */}
-              <div className="sec">
-                <h3 className="sec-title">
-                  숫자로 보는 플랫폼
-                  <span className="pending-badge">사무소 확정 필요 · 실데이터 4종</span>
-                </h3>
-                <p className="sec-desc">플랫폼 운영 현황을 공개합니다. 수치는 정기 업데이트됩니다.</p>
-                <div className="stats-strip">
-                  <div className="stat-cell">
-                    <div className="sv pending">—</div>
-                    <div className="sl">등록 기술</div>
-                  </div>
-                  <div className="stat-cell">
-                    <div className="sv pending">—</div>
-                    <div className="sl">거래 완료</div>
-                  </div>
-                  <div className="stat-cell">
-                    <div className="sv pending">—</div>
-                    <div className="sl">참여 기관</div>
-                  </div>
-                  <div className="stat-cell">
-                    <div className="sv pending">—</div>
-                    <div className="sl">평균 소요 기간</div>
+              <div className="iz-split">
+                <div className="iz-split-left">
+                  <h3>숫자로 보는<br/>플랫폼</h3>
+                  <p className="iz-sub">
+                    플랫폼 운영 현황을 공개합니다. 수치는 정기 업데이트됩니다.
+                    <span className="pending-badge">사무소 확정 필요 · 실데이터</span>
+                  </p>
+                </div>
+                <div className="iz-split-right">
+                  <div className="stats-strip">
+                    <div className="stat-cell">
+                      <div className="sv pending">—</div>
+                      <div className="sl">등록 기술</div>
+                    </div>
+                    <div className="stat-cell">
+                      <div className="sv pending">—</div>
+                      <div className="sl">거래 완료</div>
+                    </div>
+                    <div className="stat-cell">
+                      <div className="sv pending">—</div>
+                      <div className="sl">참여 기관</div>
+                    </div>
+                    <div className="stat-cell">
+                      <div className="sv pending">—</div>
+                      <div className="sl">평균 소요 기간</div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -2907,11 +3008,13 @@ function AppContent({ initialPatents }) {
               {/* 7. 하단 CTA */}
               <div className="sec">
                 <div className="cta-band">
-                  <h3>지금 플랫폼을 둘러보세요</h3>
-                  <p>등록된 기술을 열람하거나, 보유 기술 등록 상담을 바로 신청할 수 있습니다.</p>
+                  <div>
+                    <h3>지금 플랫폼을<br/>둘러보세요</h3>
+                    <p>등록된 기술을 열람하거나, 보유 기술 등록 상담을 바로 신청할 수 있습니다.</p>
+                  </div>
                   <div className="cta-band-row">
                     <button className="cta-band-btn primary" onClick={() => setPage("browse")}>등록 기술 보기</button>
-                    <button className="cta-band-btn ghost" onClick={() => setPage("contact")}>등록 상담 신청</button>
+                    <button className="cta-band-btn ghost" onClick={() => setPage("contact")}>등록 상담 신청 →</button>
                   </div>
                 </div>
               </div>
